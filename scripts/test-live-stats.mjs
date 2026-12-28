@@ -544,13 +544,22 @@ await test("TikTok before connecting: documented 45.6M, no API calls", async () 
   assert.equal(tiktok.calls, 0);
 });
 
+const startConnect = (provider, key = "admin-secret") =>
+  call(oauth, `/api/auth/${provider}/start`, { method: "POST", body: new URLSearchParams({ key }) });
+
 let state = "";
 let cookie = "";
 await test("connect start: admin only; redirects to TikTok with state + cookie", async () => {
-  assert.equal((await call(oauth, "/api/auth/tiktok/start")).status, 401);
-  assert.equal((await call(oauth, "/api/auth/tiktok/start?key=wrong")).status, 401);
-  const response = await call(oauth, "/api/auth/tiktok/start?key=admin-secret");
-  assert.equal(response.status, 302);
+  const form = await call(oauth, "/api/auth/tiktok/start?key=admin-secret");
+  assert.equal(form.status, 200, "a key in the address does nothing: only the form is shown");
+  assert.equal(form.headers.get("location"), null);
+  assert.match(form.headers.get("content-security-policy"), /frame-ancestors 'none'/);
+  assert.match(await form.text(), /<form method="post">/);
+  assert.equal((await call(oauth, "/api/auth/tiktok/start", { method: "POST" })).status, 401);
+  assert.equal((await startConnect("tiktok", "wrong")).status, 401);
+  assert.equal((await call(oauth, "/api/auth/tiktok/callback", { method: "POST" })).status, 405);
+  const response = await startConnect("tiktok");
+  assert.equal(response.status, 303);
   assert.equal(response.headers.get("referrer-policy"), "no-referrer");
   const location = new URL(response.headers.get("location"));
   assert.equal(location.origin + location.pathname, "https://www.tiktok.com/v2/auth/authorize/");
@@ -571,7 +580,7 @@ await test("callback: wrong cookie is refused, nothing saved", async () => {
   assert.equal(bad.status, 400);
   assert.equal(redis.has(KEYS.token("tiktok")), false);
   /* The failed attempt used up the state (one use only), so start again. */
-  const again = await call(oauth, "/api/auth/tiktok/start?key=admin-secret");
+  const again = await startConnect("tiktok");
   state = new URL(again.headers.get("location")).searchParams.get("state");
   cookie = again.headers.get("set-cookie").split(";")[0];
 });
@@ -749,8 +758,9 @@ await test("deleted videos drop out of the sum when a pass completes", async () 
 await test("/api/refresh: cron or admin only, refreshes now, reports statuses only", async () => {
   Object.assign(process.env, { CRON_SECRET: "cron-secret" });
   assert.equal((await call(refreshApi, "/api/refresh")).status, 401);
-  assert.equal((await call(refreshApi, "/api/refresh?key=wrong")).status, 401);
-  assert.equal((await call(refreshApi, "/api/refresh?key=cron-secret")).status, 401, "cron secret only works as a header");
+  for (const key of ["wrong", "cron-secret", "admin-secret"]) {
+    assert.equal((await call(refreshApi, `/api/refresh?key=${key}`)).status, 401, "secrets only work as a header");
+  }
   const cron = await call(refreshApi, "/api/refresh", { headers: { Authorization: "Bearer cron-secret" } });
   assert.equal(cron.status, 200);
   const body = await cron.json();
@@ -760,7 +770,7 @@ await test("/api/refresh: cron or admin only, refreshes now, reports statuses on
   const admin = await call(refreshApi, "/api/refresh", { method: "POST", headers: { Authorization: "Bearer admin-secret" } });
   assert.equal(admin.status, 200);
   redis.set(KEYS.lock("refresh"), "busy");
-  assert.equal((await call(refreshApi, "/api/refresh?key=admin-secret")).status, 409, "respects the shared lock");
+  assert.equal((await call(refreshApi, "/api/refresh", { headers: { Authorization: "Bearer admin-secret" } })).status, 409, "respects the shared lock");
   redis.delete(KEYS.lock("refresh"));
 });
 
@@ -917,6 +927,18 @@ await test("notes admin: secret required; approve, hide and delete", async () =>
   assert.equal(after.notes.some((n) => n.id === target.id), false);
 });
 
+await test("visitors behind Cloudflare: real address used, forged header ignored", async () => {
+  const { clientIp, viaCloudflare } = await import("../lib/visitor.js");
+  const ask = (headers) => new Request("https://generosomm.dev/api/visit", { headers });
+  assert.equal(clientIp(ask({ "x-forwarded-for": "162.158.1.2", "cf-connecting-ip": "203.0.113.7" })), "203.0.113.7");
+  assert.equal(clientIp(ask({ "x-forwarded-for": "2606:4700::1", "cf-connecting-ip": "2001:db8::7" })), "2001:db8::7");
+  assert.equal(clientIp(ask({ "x-forwarded-for": "198.51.100.9", "cf-connecting-ip": "203.0.113.7" })), "198.51.100.9", "not from Cloudflare: header ignored");
+  assert.equal(clientIp(ask({ "x-forwarded-for": "162.158.1.2" })), "162.158.1.2");
+  assert.equal(clientIp(ask({ "x-forwarded-for": "162.158.1.2", "cf-connecting-ip": "nonsense" })), "162.158.1.2");
+  assert.equal(clientIp(ask({})), "unknown");
+  assert.equal(viaCloudflare(ask({ "x-forwarded-for": "198.51.100.9" })), false);
+});
+
 await test("health: shows pending notes and visit totals", async () => {
   const response = await health.fetch(new Request("https://generosomm.dev/api/health", { headers: { Authorization: "Bearer admin-secret" } }));
   const body = await response.json();
@@ -929,7 +951,7 @@ await test("health: shows pending notes and visit totals", async () => {
 
 const { instagramLimits } = await import("../lib/providers/instagram.js");
 const connect = async (provider, code) => {
-  const start = await call(oauth, `/api/auth/${provider}/start?key=admin-secret`);
+  const start = await startConnect(provider);
   const location = new URL(start.headers.get("location"));
   const st = location.searchParams.get("state");
   const ck = start.headers.get("set-cookie").split(";")[0];

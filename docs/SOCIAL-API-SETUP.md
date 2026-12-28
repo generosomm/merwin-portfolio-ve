@@ -120,8 +120,13 @@ can't live in environment variables.
    curl -H "Authorization: Bearer YOUR_ADMIN_SECRET" https://YOUR-VERCEL-APP-URL/api/health
    ```
 
-   or open `https://YOUR-VERCEL-APP-URL/api/health?key=YOUR_ADMIN_SECRET` in a
-   browser. Expected:
+   or in PowerShell (it asks for the key, so the key isn't kept in the history):
+
+   ```powershell
+   $key = Read-Host "Admin key"; Invoke-RestMethod https://YOUR-VERCEL-APP-URL/api/health -Headers @{ Authorization = "Bearer $key" } | ConvertTo-Json -Depth 6
+   ```
+
+   The key never goes in the address: addresses end up in logs. Expected:
 
    ```json
    {
@@ -189,7 +194,7 @@ same files.
    HTTPS-only in every browser, so wait for the certificate before testing.
 2. Check `https://generosomm.dev` and `https://www.generosomm.dev` (the second
    should redirect to the first). Then run
-   `https://generosomm.dev/api/health?key=…` again. The `/api` route only
+   the `/api/health` command from above again, with `https://generosomm.dev`. The `/api` route only
    exists on Vercel, so a JSON answer proves you're on Vercel and not GitHub
    Pages.
 3. Only after that: GitHub → repo **Settings → Pages** → under **Build and
@@ -323,8 +328,8 @@ upload. If you prefer that, send it to me and I'll commit it to the site root.)
 
 1. Make sure all three `TIKTOK_*` variables are in Vercel and you've
    redeployed. `/api/health` should show them as `true`.
-2. In a browser **logged in to TikTok as @eroedtx**, open:
-   `https://generosomm.dev/api/auth/tiktok/start?key=YOUR_ADMIN_SECRET`
+2. In a browser **logged in to TikTok as @eroedtx**, open
+   `https://generosomm.dev/api/auth/tiktok/start` and type the admin key.
    Use the bare domain, not `www`: the state cookie belongs to the host
    that set it.
 3. TikTok shows the consent screen for the four permissions → **Authorize**.
@@ -426,12 +431,13 @@ expect:
 
 1. Make sure the three `INSTAGRAM_*` variables are in Vercel and you've
    redeployed.
-2. Open `https://generosomm.dev/api/auth/instagram/start?key=YOUR_ADMIN_SECRET`
-   (the bare domain, not `www`) and log in as **@eroedtx**.
+2. Open `https://generosomm.dev/api/auth/instagram/start`
+   (the bare domain, not `www`), type the admin key and log in as **@eroedtx**.
 3. Allow both permissions → you land on **"Instagram connected"** with your
    followers and post count.
 4. Views fill in over the next few refreshes: one request per post, about 24
-   posts per refresh. Speed it up with `/api/refresh?key=…` a few minutes apart.
+   posts per refresh. Speed it up with `/api/refresh` (same command as
+   `/api/health`, with the other address) a few minutes apart.
 5. The token lasts 60 days and the site renews it weekly, so you won't need
    to reconnect unless you revoke access. `/api/health` shows
    `tokens.instagram.accessTokenDaysLeft`.
@@ -470,7 +476,7 @@ too.
 
 ### 9b. Connect the Page (once deployed)
 
-1. Open `https://generosomm.dev/api/auth/facebook/start?key=YOUR_ADMIN_SECRET`.
+1. Open `https://generosomm.dev/api/auth/facebook/start` and type the admin key.
 2. Log in with the Facebook account that manages the Page. On Meta's
    **"choose Pages"** screen, tick **your Page**, then allow the permissions.
 3. You land on **"Facebook connected"** with the Page's followers and the
@@ -529,7 +535,7 @@ vercel env pull .env.local         # copies Development env vars into .env.local
 vercel dev                         # site + /api on http://localhost:3000
 ```
 
-Then open `http://localhost:3000/api/health?key=YOUR_ADMIN_SECRET`.
+Then run the `/api/health` command from step 5 with `http://localhost:3000`.
 
 Limits of local testing:
 

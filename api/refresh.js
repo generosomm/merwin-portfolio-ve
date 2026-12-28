@@ -6,7 +6,6 @@
      "Authorization: Bearer <CRON_SECRET>" and uses GET.
    - You, by hand, after changing a key or connecting an account:
        curl -X POST -H "Authorization: Bearer ADMIN_SECRET" https://generosomm.dev/api/refresh
-     or in a browser: /api/refresh?key=ADMIN_SECRET
    Anyone else gets 401, so nobody can make the site burn API quota.
 
    It shares /api/stats' Redis lock, so it never runs at the same

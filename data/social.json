@@ -49,9 +49,14 @@
     "asOf": "2026-10-30",
     "source": "#proof"
   },
-  "fallback": {
-    "followersTotal": null,
-    "viewsTotal": 69208578
+  "saved": {
+    "asOf": "2026-12-29",
+    "platforms": {
+      "tiktok": { "followers": 235560, "views": 254326450, "posts": 1989 },
+      "youtube": { "followers": 22900, "views": 23820746, "posts": 693 },
+      "instagram": { "followers": 1854, "views": 9789422, "posts": 808 }
+    },
+    "total": { "followers": 260314, "views": 287936618, "posts": 3490 }
   },
   "display": {
     "caption": "Followers, views and posts on each platform",
@@ -59,7 +64,7 @@
       "loading": "checking live stats",
       "live": "live · updated {ago}",
       "cached": "cached · updated {ago}",
-      "documented": "documented figures"
+      "documented": "saved figures · December 29, 2026"
     },
     "ago": {
       "now": "just now",
@@ -112,5 +117,5 @@
       "open": "Open on {platform}"
     }
   },
-  "note": "Public, non-secret settings for the live stats (read by /api and by js/live-stats.js). display holds every word the live stats show on the page; topPosts.show false hides the top-posts strip. refreshMinutes: how old the cached snapshot may get before /api/stats fetches again (15 to 1440). showPlatforms: which platforms the page shows, in order. platforms.*.enabled: false stops the server from calling that platform at all. platforms.*.documented: a total you can prove with a screenshot; the site shows max(live, documented) per platform, so it never double counts. facebook is enabled but stays off (status disabled, no calls to Meta) until FACEBOOK_PAGE_ID is set in Vercel, because only Pages have an insights API (see docs/SOCIAL-API-SETUP.md step 9). Never put keys or tokens in this file: it is public."
+  "note": "Public, non-secret settings for the live stats (read by /api and by js/live-stats.js). display holds every word the live stats show on the page; topPosts.show false hides the top-posts strip. saved: the live totals on that date, drawn on the page until /api/stats answers; when you update them, change the date in display.status.documented and the views figure in data/04-numbers.json too. refreshMinutes: how old the cached snapshot may get before /api/stats fetches again (15 to 1440). showPlatforms: which platforms the page shows, in order. platforms.*.enabled: false stops the server from calling that platform at all. platforms.*.documented: a total you can prove with a screenshot; the site shows max(live, documented) per platform, so it never double counts. facebook is enabled but stays off (status disabled, no calls to Meta) until FACEBOOK_PAGE_ID is set in Vercel, because only Pages have an insights API (see docs/SOCIAL-API-SETUP.md step 9). Never put keys or tokens in this file: it is public."
 }

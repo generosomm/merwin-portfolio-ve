@@ -7,14 +7,15 @@
    true/false for each variable and NEVER echoes a value, so even a
    leaked response gives nothing away.
 
-   Auth: Authorization: Bearer <ADMIN_SECRET>, or ?key=<ADMIN_SECRET>
-   for a quick browser check (query strings can end up in logs, so
-   prefer the header).
+   Auth: Authorization: Bearer <ADMIN_SECRET>. Header only: a key in
+   the address would end up in logs. See docs/SOCIAL-API-SETUP.md for
+   the command to run.
    ============================================================= */
 
 import { isAdmin } from "../lib/auth.js";
 import { env } from "../lib/config.js";
 import { allNotes } from "../lib/notes.js";
+import { viaCloudflare } from "../lib/visitor.js";
 import { KEYS, getQuotaUnits, getSnapshot, getToken, pipeline, ping, storageConfigured, utcDay } from "../lib/store.js";
 
 /* Token lifetimes only, never the tokens themselves. */
@@ -106,6 +107,8 @@ export default {
       checkedAt: new Date().toISOString(),
       node: process.version,
       region: env("VERCEL_REGION") || "local",
+      /* true + true: the visit counter sees real visitors, not Cloudflare. */
+      visitors: { viaCloudflare: viaCloudflare(request), realAddressPassedOn: request.headers.has("cf-connecting-ip") },
       env: vars,
       storage: await storageReport()
     });

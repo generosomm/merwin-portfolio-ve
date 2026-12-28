@@ -31,10 +31,10 @@
        JS still see real metadata. js/content.js overwrites these from
        the JSON at runtime, which stays the single source of truth. -->
   <title>Merwin Generoso — Systems Developer &amp; Creative Technologist</title>
-  <meta name="description" content="Merwin Generoso builds business websites and systems, edits short-form content, and created Universal Web Dev. Documented: 45.6M TikTok views in 365 days and 23.6M YouTube lifetime views.">
+  <meta name="description" content="Merwin Generoso builds business websites and systems, edits short-form content, and created Universal Web Dev. Videos with 280M+ views across TikTok, YouTube and Instagram.">
   <link rel="canonical" href="https://generosomm.dev/">
   <meta property="og:title" content="Merwin Generoso — Systems Developer &amp; Creative Technologist">
-  <meta property="og:description" content="Business websites, systems and short-form editing. Creator of Universal Web Dev. 45.6M TikTok views in 365 days; 23.6M YouTube lifetime views.">
+  <meta property="og:description" content="Business websites, systems and short-form editing. Creator of Universal Web Dev. 280M+ views across TikTok, YouTube and Instagram.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://generosomm.dev/">
   <meta property="og:image" content="https://generosomm.dev/assets/images/social-preview-2026-10-31.jpg">
@@ -69,7 +69,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230A0A0A'/><rect x='14' y='18' width='72' height='3' fill='%232BD47D'/><text x='50' y='74' font-size='50' font-family='system-ui,sans-serif' font-weight='700' fill='%23F2F2F0' text-anchor='middle'>M</text></svg>">
 
 
-  <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="assets/images/pfp-640.webp 640w, assets/images/pfp-800.webp 800w, assets/images/pfp.webp 1067w" imagesizes="(max-width: 767px) 100vw, (max-width: 1023px) 64vw, 30vw">
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high" imagesrcset="assets/images/pfp-640.avif 640w, assets/images/pfp-800.avif 800w, assets/images/pfp.avif 1067w" imagesizes="(max-width: 767px) 68vw, (max-width: 1023px) 64vw, 30vw">
 
   <!-- Everything below comes from this domain: no other servers to
        connect to before the page can render. -->
@@ -99,7 +99,7 @@
        the script at high priority (a deferred script is otherwise low),
        and all the content in one file, data/site.json, built from the
        individual data/*.json files by scripts/build-data.mjs. -->
-  <link rel="preload" href="js/content.js?v=5c9e7e29c8" as="script" fetchpriority="high">
+  <link rel="preload" href="js/content.js?v=41cf0ce83b" as="script" fetchpriority="high">
   <link rel="preload" href="data/site.json" as="fetch" crossorigin>
 
 
@@ -115,9 +115,11 @@
   </script>
 
   <!-- Deferred scripts run in document order once the HTML is parsed.
-       Lenis, GSAP and ScrollTrigger are local copies (vendor/), same
-       versions as before. -->
-  <script src="js/content.js?v=5c9e7e29c8" defer></script>
+       Lenis, GSAP and ScrollTrigger are local copies (vendor/). They
+       and the motion script only animate what is below the hero, so on slow
+       phones they wait (data-after-portrait) until the portrait has
+       loaded instead of competing with it. -->
+  <script src="js/content.js?v=41cf0ce83b" defer></script>
   <script src="js/studio.js?v=8884b340b5" defer></script>
   <script src="js/studio-motion.js?v=e8e7d88fb4" defer></script>
   <script src="js/site.js?v=f1d4b0a513" defer></script>
@@ -125,10 +127,33 @@
   <script src="js/sound.js?v=2a0702e04a" defer></script>
   <script src="js/theme.js?v=6bfb6ba2ab" defer></script>
   <script src="js/cursor.js?v=93eea0e5eb" defer></script>
-  <script src="vendor/lenis.min.js?v=0bf174d39b" defer></script>
-  <script src="vendor/gsap.min.js?v=96c01b81f4" defer></script>
-  <script src="vendor/ScrollTrigger.min.js?v=308219390e" defer></script>
-  <script src="js/motion.js?v=7246a47dd0" defer></script>
+  <script type="text/plain" data-after-portrait src="vendor/lenis.min.js?v=0bf174d39b"></script>
+  <script type="text/plain" data-after-portrait src="vendor/gsap.min.js?v=96c01b81f4"></script>
+  <script type="text/plain" data-after-portrait src="vendor/ScrollTrigger.min.js?v=308219390e"></script>
+  <script type="text/plain" data-after-portrait src="js/motion.js?v=7246a47dd0"></script>
+  <script>
+    (function () {
+      var started = false;
+      function start() {
+        if (started) return;
+        started = true;
+        document.querySelectorAll("script[data-after-portrait]").forEach(function (waiting) {
+          var script = document.createElement("script");
+          script.src = waiting.getAttribute("src");
+          script.async = false; /* keep the order: GSAP, ScrollTrigger, motion */
+          document.head.appendChild(script);
+        });
+      }
+      function onLoad(event) {
+        if (event.target.closest && event.target.closest(".hero-portrait")) start();
+      }
+      document.addEventListener("load", onLoad, true);
+      document.addEventListener("error", onLoad, true);
+      window.addEventListener("scroll", start, { once: true, passive: true });
+      window.addEventListener("load", start, { once: true });
+      window.setTimeout(start, 3000);
+    })();
+  </script>
   <!-- Live social stats (optional): upgrades the Numbers section with
        /api/stats. Remove it and the documented figures still show. -->
   <script src="js/live-stats.js?v=8df0e0e5f5" defer></script>
@@ -166,7 +191,7 @@
           <h1 class="hero-name" id="hero-title"><span class="hero-line hero-line-back"><span class="hero-line-inner" data-line="0" style="--line: 0">Merwin</span><span class="hero-line-inner hero-line-outline" aria-hidden="true" data-line="0" style="--line: 0">Merwin</span></span>
 <span class="hero-line hero-line-front"><span class="hero-line-inner" data-line="1" style="--line: 1">Generoso</span><span class="hero-line-inner hero-line-outline" aria-hidden="true" data-line="1" style="--line: 1">Generoso</span></span></h1>
           <div class="hero-portrait"><picture>
-      <source srcset="assets/images/pfp-640.webp 640w, assets/images/pfp-800.webp 800w, assets/images/pfp.webp 1067w" sizes="(max-width: 767px) 100vw, (max-width: 1023px) 64vw, 30vw" type="image/webp">
+      <source srcset="assets/images/pfp-640.avif 640w, assets/images/pfp-800.avif 800w, assets/images/pfp.avif 1067w" sizes="(max-width: 767px) 68vw, (max-width: 1023px) 64vw, 30vw" type="image/avif"><source srcset="assets/images/pfp-640.webp 640w, assets/images/pfp-800.webp 800w, assets/images/pfp.webp 1067w" sizes="(max-width: 767px) 68vw, (max-width: 1023px) 64vw, 30vw" type="image/webp">
       <img src="assets/images/pfp.png" alt="Merwin Generoso"
         width="1067" height="2345"
         fetchpriority="high" decoding="async">

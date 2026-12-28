@@ -2,11 +2,11 @@
   "heading": "By the numbers",
   "items": [
     {
-      "value": 69,
+      "value": 287,
       "suffix": "M+",
       "live": "views",
-      "label": "Documented views",
-      "detail": "45.6M TikTok views (last 365 days) + 23.6M YouTube views (lifetime), with separate windows shown in Proof",
+      "label": "Total views",
+      "detail": "TikTok, YouTube and Instagram, as of December 29, 2026",
       "icon": "views"
     },
     {
@@ -32,5 +32,5 @@
       "icon": "certificate"
     }
   ],
-  "note": "69M+ rounds down the mixed-period screenshot sum: TikTok 45.6M (last 365 days ending October 29, 2026) + YouTube 23,608,578 (lifetime through October 30, 2026). This is not a combined lifetime or annual total. Live totals may be higher and are identified separately. Shipped projects is counted from data/07-work.json, excluding shipped:false."
+  "note": "287M+ is the backup figure, shown only until /api/stats answers: the live total (287,936,618) read from /api/stats on December 29, 2026. Update it together with \"saved\" in data/social.json. Shipped projects is counted from data/07-work.json, excluding shipped:false."
 }

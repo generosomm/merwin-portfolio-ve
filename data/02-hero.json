@@ -32,18 +32,21 @@
         "Even lighting, no white halo on the mask edge"
       ]
     },
-    "note": "Phones load pfp-640.webp, larger screens pfp.webp (both WebP), with the PNG as the fallback. If you replace the portrait, regenerate all three at the same ratio. Clearing portrait.src brings the spec placeholder back.",
+    "note": "Browsers pick the smallest AVIF that fits the screen (WebP, then PNG, as fallbacks). If you replace the portrait, regenerate the AVIF and WebP files at the same ratio, and keep the preload in index.html in step. Clearing portrait.src brings the spec placeholder back.",
     "sources": [
       {
         "src": "assets/images/pfp-640.webp",
+        "avif": "assets/images/pfp-640.avif",
         "width": 640
       },
       {
         "src": "assets/images/pfp-800.webp",
+        "avif": "assets/images/pfp-800.avif",
         "width": 800
       },
       {
         "src": "assets/images/pfp.webp",
+        "avif": "assets/images/pfp.avif",
         "width": 1067
       }
     ]

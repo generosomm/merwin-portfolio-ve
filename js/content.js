@@ -330,15 +330,18 @@ function portraitSlot(portrait) {
 /* Phones download the 640px WebP, larger screens the full one; the
    PNG is only for browsers without WebP. The sizes hint matches the
    layout: full width on phones, ~64% on tablets, ~30% on desktop. */
-const PORTRAIT_SIZES = "(max-width: 767px) 100vw, (max-width: 1023px) 64vw, 30vw";
+/* Phones draw it about 88vw wide; 68vw makes 3x screens take the 800px
+   file (still over 2x sharp) instead of the largest one. */
+const PORTRAIT_SIZES = "(max-width: 767px) 68vw, (max-width: 1023px) 64vw, 30vw";
 
 function portraitImage(portrait) {
-  const set = records(portrait.sources)
-    .filter((source) => hasText(source.src) && Number(source.width))
-    .map((source) => `${source.src} ${Number(source.width)}w`)
+  const set = (key) => records(portrait.sources)
+    .filter((source) => hasText(source[key]) && Number(source.width))
+    .map((source) => `${source[key]} ${Number(source.width)}w`)
     .join(", ");
-  const sources = set
-    ? `<source srcset="${attr(set)}" sizes="${PORTRAIT_SIZES}" type="image/webp">`
+  /* AVIF first (about half the size), WebP for browsers without it. */
+  const sources = set("src")
+    ? `${set("avif") ? `<source srcset="${attr(set("avif"))}" sizes="${PORTRAIT_SIZES}" type="image/avif">` : ""}<source srcset="${attr(set("src"))}" sizes="${PORTRAIT_SIZES}" type="image/webp">`
     : hasText(portrait.webp)
       ? `<source srcset="${attr(portrait.webp)}" type="image/webp">`
       : "";
@@ -483,10 +486,10 @@ function statIcon(name) {
 }
 
 /* ---- Live audience: the static version ---------------------------
-   The per-platform table under the cards, drawn from the documented
-   figures in data/social.json. This is what shows when the live
-   stats can't load (or js/live-stats.js is removed): honest numbers,
-   labelled "documented". js/live-stats.js fills the same markup with
+   The per-platform table under the cards, drawn from the dated
+   "saved" figures in data/social.json. This is what shows when the
+   live stats can't load (or js/live-stats.js is removed): real
+   numbers, labelled with their date. js/live-stats.js fills the same markup with
    live numbers when /api/stats answers.
 ---------------------------------------------------------------- */
 
@@ -505,10 +508,10 @@ function renderLiveFallback(social) {
   const noValue = display.noValue || "";
 
   const rows = list(social.showPlatforms)
-    .map((name) => [name, social.platforms?.[name]])
-    .filter(([, platform]) => Number.isFinite(platform?.documented?.views))
+    .map((name) => [name, social.platforms?.[name], social.saved?.platforms?.[name]])
+    .filter(([, platform, saved]) => platform && Number.isFinite(saved?.views))
     .map(
-      ([name, platform]) => `
+      ([name, platform, saved]) => `
         <tr class="live-row" data-platform="${attr(name)}">
           <th scope="row" class="live-platform">
             <a class="live-platform-link" href="${attr(platform.url)}" target="_blank" rel="noopener noreferrer">
@@ -517,9 +520,9 @@ function renderLiveFallback(social) {
               <span class="live-handle">${text(platform.handle)}</span>
             </a>
           </th>
-          <td class="live-cell" data-field="followers" data-label="${attr(columns.followers)}">${liveValue(null, noValue)}</td>
-          <td class="live-cell" data-field="views" data-label="${attr(columns.views)}">${liveValue(platform.documented.views, noValue)}</td>
-          <td class="live-cell" data-field="posts" data-label="${attr(columns.posts)}">${liveValue(null, noValue)}</td>
+          <td class="live-cell" data-field="followers" data-label="${attr(columns.followers)}">${liveValue(saved.followers, noValue)}</td>
+          <td class="live-cell" data-field="views" data-label="${attr(columns.views)}">${liveValue(saved.views, noValue)}</td>
+          <td class="live-cell" data-field="posts" data-label="${attr(columns.posts)}">${liveValue(saved.posts, noValue)}</td>
           <td class="live-cell live-trend" data-field="trend" aria-hidden="true"></td>
         </tr>`
     )
@@ -549,9 +552,9 @@ function renderLiveFallback(social) {
         <tfoot>
           <tr class="live-row live-row-total" data-platform="total">
             <th scope="row" class="live-platform"><span class="live-name">${text(display.total)}</span></th>
-            <td class="live-cell" data-field="followers" data-label="${attr(columns.followers)}">${liveValue(social.fallback?.followersTotal ?? null, noValue)}</td>
-            <td class="live-cell" data-field="views" data-label="${attr(columns.views)}">${liveValue(social.fallback?.viewsTotal ?? null, noValue)}</td>
-            <td class="live-cell" data-field="posts" data-label="${attr(columns.posts)}">${liveValue(null, noValue)}</td>
+            <td class="live-cell" data-field="followers" data-label="${attr(columns.followers)}">${liveValue(social.saved?.total?.followers ?? null, noValue)}</td>
+            <td class="live-cell" data-field="views" data-label="${attr(columns.views)}">${liveValue(social.saved?.total?.views ?? null, noValue)}</td>
+            <td class="live-cell" data-field="posts" data-label="${attr(columns.posts)}">${liveValue(social.saved?.total?.posts ?? null, noValue)}</td>
             <td class="live-cell live-trend" aria-hidden="true"></td>
           </tr>
         </tfoot>

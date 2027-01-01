@@ -192,6 +192,71 @@
       ]
     },
     {
+      "title": "OJT Hunter",
+      "summary": "A free directory that helps NU Laguna students find an OJT, with pay, partner status and where to apply in one place.",
+      "status": "Free · Made for classmates",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "Vercel"
+      ],
+      "href": "https://ojthunter.vercel.app/",
+      "image": {
+        "src": "assets/images/work/ojt-hunter.webp",
+        "alt": "OJT Hunter home page with role cards that show daily pay, location and partner status",
+        "width": 1200,
+        "height": 750
+      },
+      "caseStudy": [
+        {
+          "label": "Challenge",
+          "text": "Students kept checking the same things for every post: the pay, the required hours, and whether the company is a school partner."
+        },
+        {
+          "label": "My role",
+          "text": "Designed and built it."
+        },
+        {
+          "label": "Approach",
+          "text": "Anyone can browse and filter without signing in. Signing in adds a private tracker, a checklist and email templates."
+        }
+      ]
+    },
+    {
+      "title": "Hatid Document Tracking",
+      "summary": "Tracks requests and approvals from desk to desk. It began as our thesis for 32 city departments in Sto. Tomas and is now being rebuilt.",
+      "status": "Demo live · Full system in progress",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Firebase"
+      ],
+      "href": "https://hatid-lgu.web.app/try",
+      "visitLabel": "Try the demo",
+      "image": {
+        "src": "assets/images/work/hatid.webp",
+        "alt": "Hatid website with the headline Every document, delivered, above a budget request slip",
+        "width": 1200,
+        "height": 750
+      },
+      "caseStudy": [
+        {
+          "label": "Challenge",
+          "text": "When papers move between departments, it is hard to know where one is and who has it."
+        },
+        {
+          "label": "My role",
+          "text": "Led project coordination for the first PHP and MySQL version, and contributed document routing, digital signatures and an admin dashboard."
+        },
+        {
+          "label": "Approach",
+          "text": "In the demo, you submit a document, send it between offices and see every handover. It uses sample data and needs no account."
+        }
+      ]
+    },
+    {
       "title": "MSC Poison Answer Game",
       "summary": "A live party game I built for the Microsoft Student Community of NU Laguna. Each round, everyone who gives the most common answer is out.",
       "tags": [
@@ -288,6 +353,38 @@
       ]
     },
     {
+      "title": "MSC Wanted Poster",
+      "summary": "A Wild West wanted poster maker I built for the Microsoft Student Community. Add a name, a crime and a photo, then download it.",
+      "status": "Free · No sign-in",
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "MediaPipe"
+      ],
+      "href": "https://msc-wanted-poster.vercel.app/",
+      "image": {
+        "src": "assets/images/work/msc-wanted-poster.webp",
+        "alt": "A finished wanted poster for Dusty Pete over a Wild West ranch",
+        "width": 1200,
+        "height": 750
+      },
+      "caseStudy": [
+        {
+          "label": "Challenge",
+          "text": "Anyone should be able to make a fun poster without installing an app."
+        },
+        {
+          "label": "My role",
+          "text": "Designed and built it."
+        },
+        {
+          "label": "Approach",
+          "text": "Use the camera, upload a photo or pick an avatar. Photos stay in the browser, and the poster downloads as an image."
+        }
+      ]
+    },
+    {
       "title": "MSC NU Laguna Website",
       "summary": "A live community platform serving 307 members. I led the Node.js and Express backend for membership, events and updates.",
       "tags": [
@@ -303,21 +400,6 @@
         "height": 750
       },
       "TODO": "The preview shows the GitHub repo because mscnulaguna.org blocks automated browsers. Swap in a 1200x750 WebP screenshot of the live site."
-    },
-    {
-      "title": "Document Tracking & Analytics",
-      "summary": "A document system covering 32 city departments in Sto. Tomas. I led project coordination and contributed document routing, digital signatures and an admin dashboard.",
-      "tags": [
-        "PHP",
-        "MySQL"
-      ],
-      "href": null,
-      "image": {
-        "src": "assets/images/work/document-tracker.webp",
-        "alt": "The Document Tracker repository on GitHub",
-        "width": 1200,
-        "height": 750
-      }
     },
     {
       "title": "Goodness Gracious",

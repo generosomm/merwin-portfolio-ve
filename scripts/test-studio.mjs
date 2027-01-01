@@ -48,8 +48,8 @@ assert.doesNotMatch(nodes.get('[data-section="hero"]').innerHTML, /src="undefine
 vm.runInContext('renderWork(work)', context);
 const gallery = nodes.get('[data-section="work"]').innerHTML;
 assert.match(gallery, /class="studio-project-image"/);
-assert.doesNotMatch(gallery, /Document Tracking/, "Other systems sit on the Work page, not the homepage");
-assert.match(await readFile("work.html", "utf8"), /Document Tracking/);
+assert.doesNotMatch(gallery, /Goodness Gracious/, "Other systems sit on the Work page, not the homepage");
+assert.match(await readFile("work.html", "utf8"), /Goodness Gracious/);
 assert.doesNotMatch(gallery, /href="null"/);
 assert.match(gallery, /class="project-deck"/);
 assert.match(gallery, /data-visit-label="Visit live site"/);

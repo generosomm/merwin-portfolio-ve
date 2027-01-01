@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <script>
+    (function (root, n) {
+      try { if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark"; } catch (e) {}
+      /* Lite mode for weak devices. ?lite=1 or ?lite=0 forces it. Core counts
+         are only trusted where memory is reported too (Chromium). */
+      var forced = /[?&]lite=([01])/.exec(location.search), cores = n.hardwareConcurrency || 8, memory = n.deviceMemory || 8;
+      if (forced ? forced[1] === "1" : (n.connection && n.connection.saveData) || ("deviceMemory" in n && (cores <= 2 || memory <= 2 || (cores <= 4 && memory <= 4)))) root.classList.add("perf-lite");
+      if (forced) root.dataset.liteForced = forced[1];
+    })(document.documentElement, navigator);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1f2f3">
+  <meta name="robots" content="noindex">
+  <title>Privacy Policy — Merwin Generoso</title>
+  <meta name="description" content="How generosomm.dev handles project inquiries, moderated visitor notes, aggregate visitor statistics and social account data.">
+  <link rel="canonical" href="https://generosomm.dev/privacy.html">
+  <meta property="og:title" content="Privacy Policy — Merwin Generoso">
+  <meta property="og:description" content="How generosomm.dev handles project inquiries, moderated visitor notes, aggregate visitor statistics and social account data.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://generosomm.dev/privacy.html">
+  <meta property="og:image" content="https://generosomm.dev/assets/images/social-preview-2026-12.jpg">
+  <meta property="og:image:alt" content="Merwin Generoso. Websites, wide. Videos, tall.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230c0d0e'/><rect x='14' y='30' width='44' height='28' rx='6' fill='%23f1f2f3'/><rect x='64' y='30' width='22' height='40' rx='6' fill='%23f1f2f3'/></svg>">
+  <link rel="preload" href="../assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/frames.css?v=fa6b26757b">
+  <script src="../js/frames.js?v=963866a196" defer></script>
+  <script src="../js/sound.js?v=692706b2cb" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="name" href="./">Merwin Generoso</a>
+    <nav class="links" aria-label="Main"><a href="./#work">Work</a><a href="./#services">Services</a><a href="./#about">About</a><a href="./#proof">Proof</a></nav>
+    <button class="icon sound-toggle" type="button" aria-label="Sound effects" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+    <button class="icon" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <a class="btn" href="./#contact">Start a project</a>
+  </header>
+  <nav class="dock" aria-label="Quick links"><a href="./#work">Work</a><a href="./#services">Services</a><a href="./#about">About</a><a href="./#contact">Contact</a></nav>
+
+  <main id="main" tabindex="-1">
+    <article class="part legal"><header><h1>Privacy Policy</h1><p class="legal-meta">Last updated 29 December 2026</p></header><div class="prose"><!-- words:start -->
+    <h2>The short version</h2>
+    <p>generosomm.dev is the personal portfolio of Merwin Generoso. It has no
+      user accounts, no advertising and no tracking cookies, and it never sells
+      anything about its visitors. It counts visits without storing who you are,
+      and if you leave a note, it keeps what you wrote so it can be shown once I
+      approve it.</p>
+
+    <h2>Data about visitors</h2>
+    <ul>
+      <li><strong>No cookies or advertising trackers.</strong> The site sets no
+        cookies and loads no advertising scripts.</li>
+      <li><strong>Visit counter.</strong> The number of visits in the footer is
+        counted once per visitor per day. To tell visitors apart without storing
+        who they are, the server turns your IP address and browser type into a
+        one-way code, mixed with a random value that changes every day. Your IP
+        address itself is never stored, the code can't be turned back into it, and
+        the codes are deleted after two days. Only the daily totals are kept.</li>
+      <li><strong>Visitor statistics.</strong> The site uses
+        <a href="https://vercel.com/docs/analytics/privacy-policy" rel="noopener">Vercel Web Analytics</a>
+        to show me aggregate numbers (page views, countries, referring sites,
+        device types). Cloudflare Web Analytics does the same and also measures how
+        fast pages load. Neither uses cookies or identifies individual visitors.</li>
+      <li><strong>Browser storage.</strong> The site saves a few small things in your
+        browser: the date it last counted your visit (so it doesn't ask the server
+        again the same day), your light or dark theme, whether sound is off, and
+        whether you hid the site guide. Until you close the tab, it also remembers
+        which guide messages you have seen. All of it stays on your device, and you
+        can clear it any time with your browser's site data.</li>
+      <li><strong>Server logs.</strong> The site is hosted on Vercel, and visits reach it
+        through Cloudflare. Like any web host, both process standard request
+        details (such as IP address, browser type and the page requested) to
+        deliver the site and protect it from abuse. I don't use these logs to
+        identify visitors. See
+        <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel's</a> and
+        <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare's</a>
+        privacy policies.</li>
+      <li><strong>Contact form.</strong> When you submit a project brief, your name,
+        email address, selected service, optional deadline and message are sent
+        through Web3Forms to my inbox. I use these details to respond to your inquiry.
+        See <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms' privacy policy</a>.
+        The separate email links still open your email application.</li>
+    </ul>
+
+    <h2>Visitor notes</h2>
+    <ul>
+      <li><strong>What is stored:</strong> the name, the optional "who you are"
+        and the note you write, plus the time you sent it. No email address is
+        asked for or stored.</li>
+      <li><strong>Who sees it:</strong> nobody but me until I approve it. Approved
+        notes are shown publicly on this site with your name, "who you are" and the
+        date. I may decline any note without saying why.</li>
+      <li><strong>Spam protection:</strong> to limit how many notes one person can
+        send per day, the same daily, one-way code as the visit counter is kept for
+        two days. It is not linked to your note.</li>
+      <li><strong>Changing your mind:</strong> email me and I'll remove your note.</li>
+    </ul>
+
+    <h2>Connected social accounts</h2>
+    <p>The site shows live statistics from <strong>my own</strong> TikTok, YouTube,
+      Instagram and Facebook accounts. To do this, I connected those accounts to
+      the site once, using each platform's official login and API:</p>
+    <ul>
+      <li><strong>What is read:</strong> public profile details (display name,
+        handle, profile picture), aggregate counts (followers, likes, posts, views)
+        and my public posts' titles, thumbnails, links and view counts.</li>
+      <li><strong>Where it is stored:</strong> the access tokens the platforms
+        issue are kept in a private database that only the site's server code can
+        read. They are never sent to your browser. The site keeps the latest stats
+        and one daily total per platform for trend charts.</li>
+      <li><strong>Who it is about:</strong> only my own accounts. The site does not
+        read, store or show information about anyone else, including people who
+        follow or comment on my posts. Visitors cannot log in to the site with any
+        social account.</li>
+      <li><strong>How to stop it:</strong> I can disconnect any account at any time
+        from that platform's settings, which immediately revokes the site's access.</li>
+    </ul>
+    <p>Use of these platforms' data follows their own terms, including the
+      <a href="https://www.tiktok.com/legal/page/global/terms-of-service/en" rel="noopener">TikTok Terms of Service</a>,
+      the <a href="https://www.youtube.com/t/terms" rel="noopener">YouTube Terms of Service</a>
+      and <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>,
+      and the <a href="https://developers.facebook.com/terms/" rel="noopener">Meta Platform Terms</a>.</p>
+
+    <h2>Changes and contact</h2>
+    <p>If the way the site handles data changes, I will update this page and the
+      date at the top. Questions? Email
+      <a href="mailto:generosomerwin10@gmail.com">generosomerwin10@gmail.com</a>.</p>
+    <!-- words:end --></div></article>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="Social profiles"><a href="https://github.com/generosomm" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/generosomm" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.tiktok.com/@eroedtx" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.youtube.com/@eroedtx" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/eroedtx/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/eroedtx" target="_blank" rel="noopener noreferrer">Facebook</a><a href="../assets/Merwin_Generoso_CV.pdf">View CV</a></nav>
+    <p class="big" aria-hidden="true">Merwin Generoso</p>
+    <div class="fine"><span>&copy; <span data-year>2027</span> Merwin Generoso</span><span data-visits data-template="{n} visits since {since}" hidden></span><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="#top">Back to top</a></div>
+  </footer>
+
+</body>
+</html>

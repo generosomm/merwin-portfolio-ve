@@ -17,9 +17,9 @@ A framework-free portfolio featuring website projects, video edits, experience, 
 
 Hero, Selected websites, Selected Edits, About, Track Record, Services, Proof, Experience, Stack, Visitor Notes, Contact, footer.
 
-The desktop social rail has six links. Below 1100px they appear inside the hero. Desktop navigation sits at the top; phone navigation sits above the bottom safe area and browser keyboard. Navigation tucks while scrolling down and returns after a short upward scroll, while an open menu or focused navigation stays visible. The hero links to the author's Universal Web Dev repository; an AI work navigation item leads to its dedicated feature within Work.
+The desktop social rail has six links. Below 1100px they appear inside the hero. Navigation is a pill at the top on every screen; phones get four links and More. Scrolling down stretches the pill into a full-width bar on the top edge; a short upward scroll turns it back into the pill. The hero links to the author's Universal Web Dev repository; an AI work navigation item leads to its dedicated feature within Work.
 
-Website projects use a three-preview deck with arrows, thumbnails, keyboard navigation and horizontal swipe. One active project has its description and live-site link below. Systems without a live link remain in a text-only archive. Traffic-light window dots are decorative. Experience supports hover, focus, tap pinning and Escape.
+Website projects appear as a fan of desktop views with hover, arrows, keyboard navigation and horizontal swipe. One active project has its description and live-site link beside it, or below it on phones. Systems without a live link remain in a text-only archive. Experience supports hover, focus, tap pinning and Escape.
 
 Selected projects offer native case-study disclosures. The separate Universal Web Dev feature explains original authorship, workflow design and Python tooling while crediting upstream specialist authors. Stack shows four tools from each primary group, with the complete catalog in an accessible disclosure. The site guide is tap-to-speak on touch devices and stays quiet automatically around Contact. Proof carousels enhance only near the viewport.
 

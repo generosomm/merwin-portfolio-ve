@@ -22,6 +22,8 @@
 
 (function liveStats() {
   const STATS_URL = "/api/stats";
+  /* Found from this file's own address, so it works from any folder. */
+  const SOCIAL_URL = document.currentScript?.src ? new URL("../data/social.json", document.currentScript.src).href : "data/social.json";
   const SOFT_TIMEOUT_MS = 3000; // show the documented figures after this...
   const HARD_TIMEOUT_MS = 25_000; // ...but keep listening this long for the live ones
   const POLL_TIMEOUT_MS = 8000;
@@ -334,7 +336,7 @@
 
   function renderTopPosts(stats, social) {
     const settings = social.display.topPosts;
-    const proof = document.querySelector('[data-section="proof"] .section-inner');
+    const proof = document.querySelector('[data-section="proof"] .section-inner, #proof:has(> [data-live-posts])');
     if (!settings?.show || !proof) return;
 
     const posts = shownPlatforms(stats, social)
@@ -344,8 +346,10 @@
       .slice(0, Number(settings.limit) || 8);
 
     let block = proof.querySelector("[data-live-posts]");
+    const built = block?.hasAttribute("data-shown"); // the redesign has its own place for them
+    if (built) document.dispatchEvent(new CustomEvent("portfolio:posts", { detail: { count: posts.length } }));
     if (!posts.length) {
-      block?.remove();
+      if (!built) block?.remove();
       return;
     }
 
@@ -425,7 +429,7 @@
     const payload = await window.portfolioContentReady?.catch(() => null);
     if (payload?.data?.social) return payload.data.social;
     try {
-      const response = await fetch("data/social.json");
+      const response = await fetch(SOCIAL_URL);
       return response.ok ? await response.json() : null;
     } catch {
       return null;

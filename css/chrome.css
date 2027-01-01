@@ -525,15 +525,20 @@ html.in-hero .brand { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
 @media (max-width: 767px) {
-  /* Above the bottom nav pill, and out of its way when it tucks. */
+  /* Above browser toolbars and the keyboard. */
   .site-guide {
     right: max(1rem, var(--safe-right));
-    bottom: calc(max(24px, env(safe-area-inset-bottom)) + var(--vv-bottom, 0px) + 68px);
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--vv-bottom, 0px));
   }
 
   .site-guide-bubble {
     max-width: min(15rem, calc(100vw - 2rem));
   }
+}
+
+/* Short phones: the guide would cover the hero's last social link. */
+@media (max-width: 767px) and (max-height: 700px) {
+  html.in-hero .site-guide { visibility: hidden; }
 }
 
 html.dialog-open .site-guide {

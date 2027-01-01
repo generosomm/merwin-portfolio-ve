@@ -129,8 +129,8 @@
 
   async function start() {
     const payload = await window.portfolioContentReady?.catch(() => null);
-    const copy = payload?.data?.notes;
     const section = document.querySelector('[data-section="notes"]');
+    const copy = payload?.data?.notes || JSON.parse(section?.dataset.copy || "null");
     const block = section?.querySelector("[data-notes]");
     const listNode = section?.querySelector("[data-notes-list]");
     const emptyNode = section?.querySelector("[data-notes-empty]");

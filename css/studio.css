@@ -9,10 +9,11 @@
 }
 
 /* Navbar: one centered pill with every section link. A green line
-   slides under the section being read, and the pill tucks away while
-   you scroll down (js/studio.js). Phones get it at the bottom, within
-   thumb reach, with four links and More for the rest. */
-.chrome-top { top: max(16px, env(safe-area-inset-top)); left: 50%; right: auto; width: auto; min-height: 0; padding: 5px; display: flex; align-items: center; border-radius: 100px; transform: translateX(-50%); transition: transform 320ms cubic-bezier(.23, 1, .32, 1); }
+   slides under the section being read. Scrolling down stretches the pill
+   into a bar on the top edge, and scrolling up shrinks it back
+   (js/studio.js sets nav-docked and --pill-w, the pill's own width). Phones get the same pill at the top,
+   with four links and More for the rest. */
+.chrome-top { --pill-top: max(16px, env(safe-area-inset-top)); top: 0; left: 0; right: 0; width: var(--pill-w, max-content); min-height: 0; margin-inline: auto; padding: 5px; display: flex; align-items: center; justify-content: center; gap: 0; border-radius: 30px; transform: translateY(var(--pill-top)); transition: width 420ms cubic-bezier(.23, 1, .32, 1), border-radius 420ms cubic-bezier(.23, 1, .32, 1), padding 420ms cubic-bezier(.23, 1, .32, 1), transform 420ms cubic-bezier(.23, 1, .32, 1); }
 /* Liquid glass, used only on things that float over imagery: the
    navbar, the deck's arrow row and the phone menu. A white sheen over a
    dark tint (readable over light screenshots), a hairline border, and a
@@ -21,7 +22,10 @@
 /* The menu is a big panel over text, so it gets a heavier tint. */
 .menu { background: linear-gradient(rgba(255, 255, 255, .06), rgba(255, 255, 255, .06)), rgba(14, 14, 14, .78); }
 .chrome-top::after, .deck-controls::after, .menu::after { content: ""; position: absolute; inset: -1px; padding: 1.5px; border-radius: inherit; background: linear-gradient(135deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .06) 32%, rgba(255, 255, 255, .06) 68%, rgba(255, 255, 255, .38)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
-html.nav-tucked .chrome-top { transform: translate(-50%, calc(-100% - 28px)); }
+html.nav-docked .chrome-top { width: 100%; padding-block: calc(env(safe-area-inset-top) + 4px) 4px; border-radius: 0; background-color: rgba(14, 14, 14, .86); border-color: transparent transparent rgba(255, 255, 255, .12); transform: none; }
+.chrome-top::after { transition: opacity 240ms ease-out; }
+html.nav-docked .chrome-top::after { opacity: 0; }
+html.nav-docked .menu { top: calc(env(safe-area-inset-top) + 66px); }
 .chrome-top::before, body::after { display: none; }
 .chrome-top .pill-nav { position: relative; z-index: 0; display: flex; align-items: center; padding: 0; background: none; border: 0; }
 .chrome-top .chrome-nav-list { display: flex; align-items: center; gap: 0; margin: 0; padding: 0; list-style: none; }
@@ -49,16 +53,14 @@ html.keyboard-input .menu, html.keyboard-input .chrome-top, html.keyboard-input 
   .chrome-top .chrome-nav-link { padding: 0 12px; }
 }
 @media (max-width: 767px) {
-  .chrome-top { top: auto; bottom: calc(max(24px, env(safe-area-inset-bottom)) + var(--vv-bottom, 0px)); padding: 6px; }
-  html.nav-tucked .chrome-top { transform: translate(-50%, calc(100% + 28px)); }
   .chrome-top .chrome-nav-list > li:not(.is-phone) { display: none; }
-  .chrome-top .chrome-nav-link, .chrome-top .nav-toggle { min-height: 48px; padding: 0 12px; font-size: 14px; }
+  .chrome-top .chrome-nav-link, .chrome-top .nav-toggle { min-height: 44px; padding: 0 clamp(6px, 7.8vw - 19px, 12px); font-size: 14px; }
   .chrome-top .nav-toggle { display: inline-flex; align-items: center; }
-  .menu { inset: auto 50% auto auto; top: auto; bottom: calc(max(24px, env(safe-area-inset-bottom)) + var(--vv-bottom, 0px) + 72px); translate: 50% 0; transform-origin: bottom center; transform: translateY(6px) scale(.97); }
-  .menu.is-open { transform: translateY(0) scale(1); }
-  /* Room for the bottom pill, so it never covers the hero's socials or the footer. */
-  .section-hero { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
-  .site-footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  /* The first screen starts below the pill, clear of the portrait's hair. */
+  .hero-inner { padding-top: calc(max(16px, env(safe-area-inset-top)) + 64px); }
+  /* Room for the site guide, so it never covers Back to top. */
+  .site-footer { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .menu { inset: auto 50% auto auto; top: max(82px, calc(env(safe-area-inset-top) + 66px)); translate: 50% 0; transform-origin: top center; }
 }
 
 /* One selected project keeps the collection compact. */
@@ -68,13 +70,6 @@ html.keyboard-input .menu, html.keyboard-input .chrome-top, html.keyboard-input 
 .project-deck { max-width: 820px; margin-inline: auto; }
 .deck-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .deck-card { min-width: 0; padding: 0; border: 1px solid var(--studio-metal); border-radius: 13px; background: var(--studio-surface); overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, .25); }
-.deck-browser-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; height: 36px; padding-inline: 13px; }
-.mac-window-controls { display: flex; gap: 7px; }
-.mac-window-controls i { display: block; width: 10px; height: 10px; border-radius: 50%; }
-.mac-window-controls .mac-close { background: #8c8c88; }
-.mac-window-controls .mac-minimize { background: #8c8c88; }
-.mac-window-controls .mac-zoom { background: #8c8c88; }
-.deck-browser-bar span { padding-right: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: 12px; color: var(--studio-muted); }
 .deck-card .studio-project-image { border-radius: 0; }
 .project-cursor-cue { position: fixed; top: 0; left: 0; z-index: 1000; pointer-events: none; padding: 9px 14px; border-radius: 100px; background: var(--text); color: var(--ink-900); font: 600 13px var(--font-body); white-space: nowrap; }
 .project-cursor-cue[hidden] { display: none; }
@@ -86,43 +81,27 @@ html.keyboard-input .menu, html.keyboard-input .chrome-top, html.keyboard-input 
 .deck-controls button:hover:not(:disabled), .deck-controls button:focus-visible { background: rgba(255, 255, 255, .12); }
 .deck-position { min-width: 52px; text-align: center; color: var(--studio-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
 .deck-descriptions { max-width: 520px; margin-inline: auto; }
-/* Every live site stays one click away under the deck. */
-.deck-thumbs { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 10px; margin-top: 18px; }
-.deck-thumbs[hidden] { display: none; }
-.deck-thumb { aspect-ratio: 1.6; padding: 0; border: 0; border-radius: 6px; background: var(--studio-surface); overflow: hidden; cursor: pointer; opacity: .42; outline: 1px solid transparent; outline-offset: 3px; transition: opacity 180ms cubic-bezier(.23, 1, .32, 1), transform 180ms cubic-bezier(.23, 1, .32, 1), outline-color 180ms; }
-.deck-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
-.deck-thumb span { display: grid; place-items: center; height: 100%; padding: 4px; font-size: 11px; color: var(--studio-muted); }
-.deck-thumb[aria-current="true"] { opacity: 1; outline-color: var(--text); }
-.deck-thumb:focus-visible { opacity: 1; outline: 2px solid var(--text); }
-.deck-thumb:active { transform: scale(.96); }
 /* Desktop: the deck on the left, the active site's details level with it on the right. */
 @media (min-width: 1024px) {
-  .project-deck.is-enhanced { display: grid; max-width: 1240px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-areas: "stage info" "controls info" "thumbs info"; column-gap: 56px; align-items: center; }
+  .project-deck.is-enhanced { display: grid; max-width: 1240px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-areas: "stage info" "controls info"; column-gap: 56px; align-items: center; }
   .project-deck.is-enhanced .deck-stage { grid-area: stage; }
   .project-deck.is-enhanced .deck-controls { grid-area: controls; }
-  .project-deck.is-enhanced .deck-thumbs { grid-area: thumbs; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .project-deck.is-enhanced .deck-descriptions { grid-area: info; max-width: none; margin: 0; }
   .project-deck.is-enhanced .deck-info { padding-top: 0; }
   .project-deck.is-enhanced .project-description h3 { font-size: clamp(30px, 2.8vw, 44px); }
   .project-deck.is-enhanced .project-meta { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 20px; }
 }
-/* Short laptop screens: flatter tiles keep the active description in view. */
-@media (min-width: 768px) and (max-height: 820px) {
-  .deck-controls { margin-top: 4px; }
-  .deck-controls button { width: 40px; height: 40px; }
-  .deck-thumbs { margin-top: 14px; }
-  .deck-thumb { aspect-ratio: 2.4; }
-}
-@media (hover: hover) and (pointer: fine) {
-  .deck-thumb:hover { opacity: .85; transform: translateY(-2px); }
-  .deck-thumb[aria-current="true"]:hover { transform: none; }
-}
 .deck-info { padding-block: 12px 0; }
-.project-deck.is-enhanced .deck-stage { display: block; position: relative; perspective: 1600px; aspect-ratio: 2.25; touch-action: pan-y pinch-zoom; user-select: none; }
-.project-deck.is-enhanced .deck-card { position: absolute; top: 18px; left: 19%; width: 62%; transform-origin: 50% 60%; transition: transform 360ms cubic-bezier(.23, 1, .32, 1), opacity 240ms cubic-bezier(.23, 1, .32, 1); }
-.deck-card[data-position="front"] { z-index: 3; opacity: 1; transform: translate3d(0, 0, 30px); }
-.deck-card[data-position="next"] { z-index: 2; opacity: .8; transform: translate3d(32%, 36px, -90px) rotate(11deg) scale(.9); pointer-events: none; }
-.deck-card[data-position="back"] { z-index: 1; opacity: .6; transform: translate3d(-32%, 38px, -130px) rotate(-12deg) scale(.9); pointer-events: none; }
+/* A fan of desktop views. Sizes follow the stage's own width (cqi). --seat counts
+   from the middle, --half is the last seat's, and --side is which way a card
+   leans from the one in front, so any number of projects fills the same width. */
+.project-deck.is-enhanced .deck-stage { display: block; position: relative; width: 100%; max-width: 135svh; margin-inline: auto; container-type: inline-size; aspect-ratio: 100 / 51; touch-action: pan-y pinch-zoom; user-select: none; }
+.project-deck.is-enhanced .deck-card { --card: 56cqi; --step: calc(18.2cqi / var(--half, 1)); --part: 1.2cqi; --drop: calc(6.1cqi / var(--half, 1) / var(--half, 1)); --turn: calc(9.1deg / var(--half, 1));
+  position: absolute; top: 4cqi; left: calc(50% - var(--card) / 2); width: var(--card); border-radius: 1.7cqi; cursor: pointer;
+  transform: translate3d(calc(var(--seat) * var(--step) + var(--side) * var(--part)), calc(var(--seat) * var(--seat) * var(--drop)), 0) rotate(calc(var(--seat) * var(--turn)));
+  transition: transform 420ms cubic-bezier(.23, 1, .32, 1); }
+.project-deck.is-enhanced .deck-card[data-position="front"] { transform: translate3d(calc(var(--seat) * var(--step)), -.8cqi, 0) scale(1.03); }
+.project-deck.is-enhanced.is-gathered .deck-card { transform: translate3d(0, 3cqi, 0) rotate(calc(var(--seat) * .8deg)); }
 .project-deck.is-enhanced .deck-info:not([hidden]) { animation: deck-copy-in 200ms cubic-bezier(.23, 1, .32, 1); }
 @keyframes deck-copy-in { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 html.keyboard-input .project-deck .deck-card { transition: none; }
@@ -208,33 +187,15 @@ html.perf-lite .status-dot, html.perf-lite .contact-availability::before, html.p
 }
 
 @media (max-width: 767px) {
-  .project-deck.is-enhanced .deck-stage { aspect-ratio: 1.55; }
-  .project-deck.is-enhanced .deck-card { left: 9%; width: 82%; top: 12px; padding: 0; border-radius: 9px; transition-duration: 240ms, 180ms; }
-  .deck-card[data-position="next"] { transform: translate3d(13%, 18px, -60px) rotate(8deg) scale(.95); }
-  .deck-card[data-position="back"] { transform: translate3d(-13%, 20px, -90px) rotate(-8deg) scale(.95); }
-  .deck-browser-bar { height: 30px; padding-inline: 10px; }
-  .mac-window-controls { gap: 5px; }
-  .mac-window-controls i { width: 8px; height: 8px; }
-  .deck-browser-bar span { padding-right: 34px; }
-  .deck-browser-bar span { font-size: 11px; }
+  .project-deck.is-enhanced .deck-stage { aspect-ratio: 100 / 55; }
+  .project-deck.is-enhanced .deck-card { --card: 66cqi; --step: calc(12.6cqi / var(--half, 1)); --drop: calc(3.7cqi / var(--half, 1) / var(--half, 1)); --turn: calc(6.6deg / var(--half, 1)); border-radius: 2.4cqi; transition-duration: 320ms; }
   .deck-controls { margin-top: 4px; }
   .deck-info { padding-top: 12px; }
   /* Phones show the title and stack only; the summary and status wait for a wider screen. */
   .deck-info > p { display: none; }
-  /* On phones the strip replaces the arrows; swipe still works. */
-  .project-deck.has-thumbs .deck-controls { display: none; }
-  /* Clears the fanned side cards, which hang about 24px below the stage. */
-  .deck-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 32px; }
-  .deck-thumb { aspect-ratio: 1.9; }
-}
-/* Short phones: one row keeps the active description on screen. */
-@media (max-width: 767px) and (max-height: 700px) {
-  .deck-thumbs { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
-  .deck-thumb { aspect-ratio: 1.2; border-radius: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .project-deck.is-enhanced .deck-card, .deck-controls button, .deck-thumb { transition: none; }
-  .deck-thumb:hover, .deck-thumb:active { transform: none; }
+  .project-deck.is-enhanced .deck-card, .deck-controls button { transition: none; }
   .project-deck.is-enhanced .deck-info { animation: none; }
 }
 
@@ -252,7 +213,6 @@ html.perf-lite .status-dot, html.perf-lite .contact-availability::before, html.p
   .deck-controls button:hover { transform: translateY(-3px); }
   .project-visit:hover, .text-link:hover { transform: translateY(-2px); }
   .menu-link:hover { transform: translateX(4px); }
-  .project-deck.is-enhanced .deck-card[data-position="front"]:hover { transform: translate3d(0, -4px, 38px); }
   .deck-card[data-position="front"] a:hover img { transform: scale(1.015); }
   .edit-link:hover .edit-media img { transform: scale(1.025); }
   .cert-card:hover .cert-media img { transform: scale(1.025); }

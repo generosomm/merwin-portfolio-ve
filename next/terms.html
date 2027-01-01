@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <script>
+    (function (root, n) {
+      try { if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark"; } catch (e) {}
+      /* Lite mode for weak devices. ?lite=1 or ?lite=0 forces it. Core counts
+         are only trusted where memory is reported too (Chromium). */
+      var forced = /[?&]lite=([01])/.exec(location.search), cores = n.hardwareConcurrency || 8, memory = n.deviceMemory || 8;
+      if (forced ? forced[1] === "1" : (n.connection && n.connection.saveData) || ("deviceMemory" in n && (cores <= 2 || memory <= 2 || (cores <= 4 && memory <= 4)))) root.classList.add("perf-lite");
+      if (forced) root.dataset.liteForced = forced[1];
+    })(document.documentElement, navigator);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1f2f3">
+  <meta name="robots" content="noindex">
+  <title>Terms of Use — Merwin Generoso</title>
+  <meta name="description" content="Terms of use for generosomm.dev, the personal portfolio of Merwin Generoso.">
+  <link rel="canonical" href="https://generosomm.dev/terms.html">
+  <meta property="og:title" content="Terms of Use — Merwin Generoso">
+  <meta property="og:description" content="Terms of use for generosomm.dev, the personal portfolio of Merwin Generoso.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://generosomm.dev/terms.html">
+  <meta property="og:image" content="https://generosomm.dev/assets/images/social-preview-2026-12.jpg">
+  <meta property="og:image:alt" content="Merwin Generoso. Websites, wide. Videos, tall.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230c0d0e'/><rect x='14' y='30' width='44' height='28' rx='6' fill='%23f1f2f3'/><rect x='64' y='30' width='22' height='40' rx='6' fill='%23f1f2f3'/></svg>">
+  <link rel="preload" href="../assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/frames.css?v=fa6b26757b">
+  <script src="../js/frames.js?v=963866a196" defer></script>
+  <script src="../js/sound.js?v=692706b2cb" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="name" href="./">Merwin Generoso</a>
+    <nav class="links" aria-label="Main"><a href="./#work">Work</a><a href="./#services">Services</a><a href="./#about">About</a><a href="./#proof">Proof</a></nav>
+    <button class="icon sound-toggle" type="button" aria-label="Sound effects" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+    <button class="icon" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <a class="btn" href="./#contact">Start a project</a>
+  </header>
+  <nav class="dock" aria-label="Quick links"><a href="./#work">Work</a><a href="./#services">Services</a><a href="./#about">About</a><a href="./#contact">Contact</a></nav>
+
+  <main id="main" tabindex="-1">
+    <article class="part legal"><header><h1>Terms of Use</h1><p class="legal-meta">Last updated 4 October 2026</p></header><div class="prose"><!-- words:start -->
+    <h2>About this site</h2>
+    <p>generosomm.dev is the personal portfolio of Merwin Generoso. By using it you
+      agree to these terms. If you don't agree, please don't use the site.</p>
+
+    <h2>Content</h2>
+    <p>The text, code samples, designs, videos and images on this site are my work
+      unless stated otherwise, and remain my property or that of their respective
+      owners. You may view and share links to them. Please don't copy or republish
+      them as your own without permission.</p>
+    <p>TikTok, YouTube, Instagram and Facebook are trademarks of their respective
+      owners. This site is not affiliated with or endorsed by them.</p>
+
+    <h2>Statistics shown on the site</h2>
+    <p>View, follower and post counts come from my own accounts through each
+      platform's official API, refreshed periodically, so they can be delayed.
+      Where a platform's API does not cover an account's full history, the site
+      uses totals documented in my analytics screenshots and says so. Every figure
+      is shown with how it was counted. The numbers are provided as-is, for
+      information only.</p>
+
+    <h2>Visitor notes</h2>
+    <p>You can leave a short note on the site. By sending one, you agree that it
+      may be shown publicly here, with the name and "who you are" you entered,
+      once I approve it. Please keep notes honest and respectful: no links,
+      advertising, personal information about other people, or anything abusive.
+      I read every note before it appears and may decline or remove any note at
+      any time, but I never change your words.
+      Notes are the opinions of the people who wrote them, not mine.</p>
+
+    <h2>Visit counter</h2>
+    <p>The visit count in the footer counts each visitor at most once per day,
+      from the day the counter was switched on. It is shown as-is, for
+      information only.</p>
+
+    <h2>Links to other sites</h2>
+    <p>The site links to other websites and platforms. I'm not responsible for their
+      content or practices; their own terms and privacy policies apply.</p>
+
+    <h2>No warranty</h2>
+    <p>The site is provided "as is", without warranties of any kind. To the extent
+      the law allows, I'm not liable for any loss arising from its use.</p>
+
+    <h2>Privacy</h2>
+    <p>How the site handles data is described in the
+      <a href="privacy.html">Privacy Policy</a>.</p>
+
+    <h2>Changes and contact</h2>
+    <p>I may update these terms; the date at the top shows the latest version.
+      Questions? Email
+      <a href="mailto:generosomerwin10@gmail.com">generosomerwin10@gmail.com</a>.</p>
+    <!-- words:end --></div></article>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="Social profiles"><a href="https://github.com/generosomm" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/generosomm" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.tiktok.com/@eroedtx" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.youtube.com/@eroedtx" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/eroedtx/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/eroedtx" target="_blank" rel="noopener noreferrer">Facebook</a><a href="../assets/Merwin_Generoso_CV.pdf">View CV</a></nav>
+    <p class="big" aria-hidden="true">Merwin Generoso</p>
+    <div class="fine"><span>&copy; <span data-year>2027</span> Merwin Generoso</span><span data-visits data-template="{n} visits since {since}" hidden></span><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="#top">Back to top</a></div>
+  </footer>
+
+</body>
+</html>

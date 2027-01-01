@@ -57,10 +57,10 @@ assert.ok(context.hero.intro.split(/\s+/).length <= 10, 'Hero copy must stay con
 assert.equal([...gallery.matchAll(/class="deck-card"/g)].length, context.work.items.filter(item => item.href).length);
 assert.match(gallery, /data-deck-step="-1"/);
 assert.match(gallery, /data-deck-step="1"/);
-const liveCount = context.work.items.filter(item => item.href).length;
-assert.match(gallery, /class="deck-thumbs" role="group" hidden aria-label="Jump to a project"/);
-assert.equal([...gallery.matchAll(/data-deck-jump="\d+"/g)].length, liveCount, 'Every live site needs a thumbnail');
-assert.match(gallery, /data-deck-jump="0" aria-label="ASINTA"/);
+assert.doesNotMatch(gallery, /deck-thumb|deck-browser-bar/, 'The fan shows every project, so there is no second strip');
+for (const project of context.work.items.filter(item => item.href)) {
+  assert.ok(gallery.includes(`src="${project.image.src}"`), `Every live project needs a card: ${project.title}`);
+}
 assert.doesNotMatch(gallery, /class="project-browser"/);
 assert.doesNotMatch(gallery, /class="work-archive"/, 'Other systems live on the Work page only');
 for (const project of context.work.items.filter(item => !item.href && item.image?.src)) {

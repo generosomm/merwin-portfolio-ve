@@ -1,32 +1,35 @@
 {
   "items": [
     {
-      "title": "Nails by Sharline",
-      "summary": "A nail service website I designed and developed for a local business, helping clients explore services and contact the owner through Facebook.",
+      "title": "Universal Web Dev",
+      "summary": "A free skill that helps AI coding assistants plan, build and check websites before they launch.",
+      "status": "Free · Open source",
       "tags": [
-        "Web Design",
-        "Web Development",
-        "Vercel"
+        "Agent Skill",
+        "Python",
+        "Claude Code",
+        "Codex"
       ],
-      "href": "https://nails-by-sharlin.vercel.app/",
+      "href": "https://uwd.generosomm.dev/",
+      "visitLabel": "Get it free",
       "image": {
-        "src": "assets/images/work/nails-by-sharline.webp",
-        "alt": "Nails by Sharline website with nail color previews and nail services",
-        "width": 1239,
-        "height": 873
+        "src": "assets/images/work/universal-web-dev-site.webp",
+        "alt": "Universal Web Dev website with the headline Make your AI-built website safe to launch",
+        "width": 1200,
+        "height": 750
       },
       "caseStudy": [
         {
           "label": "Challenge",
-          "text": "A local nail business needed one clear place to show its services and take inquiries."
+          "text": "AI-built websites tend to look the same and skip launch basics like phone layouts and broken links."
         },
         {
           "label": "My role",
-          "text": "Designed and built the whole site, from the first layout to launch."
+          "text": "Created it and keep it updated."
         },
         {
           "label": "Approach",
-          "text": "Services and nail colours up front, with one tap to message the owner on Facebook."
+          "text": "It began as Zero to Deploy, a planning website. Now it lives inside your AI: it asks before it builds, and calls a site ready only when everything it needs is set up and tested."
         }
       ]
     },
@@ -59,6 +62,36 @@
         {
           "label": "Approach",
           "text": "Admin, guard and client portals on one Firebase backend, with location-verified check-in and role-based access."
+        }
+      ]
+    },
+    {
+      "title": "Nails by Sharline",
+      "summary": "A nail service website I designed and developed for a local business, helping clients explore services and contact the owner through Facebook.",
+      "tags": [
+        "Web Design",
+        "Web Development",
+        "Vercel"
+      ],
+      "href": "https://nails-by-sharlin.vercel.app/",
+      "image": {
+        "src": "assets/images/work/nails-by-sharline.webp",
+        "alt": "Nails by Sharline website with nail color previews and nail services",
+        "width": 1200,
+        "height": 750
+      },
+      "caseStudy": [
+        {
+          "label": "Challenge",
+          "text": "A local nail business needed one clear place to show its services and take inquiries."
+        },
+        {
+          "label": "My role",
+          "text": "Designed and built the whole site, from the first layout to launch."
+        },
+        {
+          "label": "Approach",
+          "text": "Services and nail colours up front, with one tap to message the owner on Facebook."
         }
       ]
     },
@@ -159,6 +192,102 @@
       ]
     },
     {
+      "title": "MSC Poison Answer Game",
+      "summary": "A live party game I built for the Microsoft Student Community of NU Laguna. Each round, everyone who gives the most common answer is out.",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Vercel"
+      ],
+      "status": "Event game · December 5, 2026",
+      "href": null,
+      "TODO": "The game's database is paused (January 1, 2027). When it runs again, set href back to https://msc-poison-game.vercel.app/ so the card returns to the fan.",
+      "image": {
+        "src": "assets/images/work/msc-poison-game.webp",
+        "alt": "MSC Poison Game join screen with a Windows XP-style window over green hills",
+        "width": 1200,
+        "height": 750
+      },
+      "caseStudy": [
+        {
+          "label": "Challenge",
+          "text": "An online Teams event for about 80 students needed a game everyone could join from their own phone."
+        },
+        {
+          "label": "My role",
+          "text": "Designed and built it, with rules and feedback from the MSC committee."
+        },
+        {
+          "label": "Approach",
+          "text": "Players join with a link and see results live. The timer, secret answers and eliminations run in the database, so a player's browser can't change them."
+        }
+      ]
+    },
+    {
+      "title": "Lyric & Caption Edit Maker",
+      "summary": "A free browser tool that turns a short clip and your own text into a synced vertical video for TikTok, Reels and Shorts.",
+      "tags": [
+        "Svelte",
+        "TypeScript",
+        "Cloudflare Pages"
+      ],
+      "status": "Free · No sign-in",
+      "href": "https://lyric-caption-edit-maker.pages.dev/",
+      "image": {
+        "src": "assets/images/work/lyric-caption-maker.webp",
+        "alt": "Lyric & Caption Edit Maker with a video preview, a word timeline and the text being synced",
+        "width": 1200,
+        "height": 750
+      },
+      "caseStudy": [
+        {
+          "label": "Challenge",
+          "text": "Short-form editors often make lyric and caption edits on a phone, without a PC."
+        },
+        {
+          "label": "My role",
+          "text": "Designed and built it."
+        },
+        {
+          "label": "Approach",
+          "text": "Type your lines, tap along to the beat, then export a video. Your clip and text stay on your device."
+        }
+      ]
+    },
+    {
+      "title": "Store Receipt Log",
+      "summary": "A receipt log for small stores. It reads receipt photos, lets you check the details, then keeps a list of who has paid.",
+      "tags": [
+        "React",
+        "Supabase",
+        "Tesseract OCR",
+        "Cloudflare Pages"
+      ],
+      "status": "Free · Public beta",
+      "href": "https://receipts.generosomm.dev/",
+      "image": {
+        "src": "assets/images/work/receipt-log.webp",
+        "alt": "Store Receipt Log review screen with three made-up sample receipts",
+        "width": 1200,
+        "height": 750
+      },
+      "caseStudy": [
+        {
+          "label": "Challenge",
+          "text": "Stores that handle cash in and cash out end up with many receipts to copy by hand."
+        },
+        {
+          "label": "My role",
+          "text": "Designed and built it."
+        },
+        {
+          "label": "Approach",
+          "text": "Photos are read on your own device, and you check each receipt before it is saved. Anyone can try it with made-up receipts."
+        }
+      ]
+    },
+    {
       "title": "MSC NU Laguna Website",
       "summary": "A live community platform serving 307 members. I led the Node.js and Express backend for membership, events and updates.",
       "tags": [
@@ -202,39 +331,6 @@
       "href": null,
       "image": null,
       "TODO": "Add a live link (href) and a 1200x750 WebP screenshot (image) when available. Until then the row shows without a link or preview."
-    },
-    {
-      "title": "Universal Web Dev",
-      "summary": "A free skill that helps AI coding assistants plan, build and check websites before they launch.",
-      "status": "Free · Open source",
-      "tags": [
-        "Agent Skill",
-        "Python",
-        "Claude Code",
-        "Codex"
-      ],
-      "href": "https://www.agensi.io/skills/universal-web-dev",
-      "visitLabel": "Get it free",
-      "image": {
-        "src": "assets/images/work/universal-web-dev.webp",
-        "alt": "Universal Web Dev banner with its one-message install command",
-        "width": 1200,
-        "height": 750
-      },
-      "caseStudy": [
-        {
-          "label": "Challenge",
-          "text": "AI-built websites tend to look the same and skip launch basics like phone layouts and broken links."
-        },
-        {
-          "label": "My role",
-          "text": "Created it and keep it updated."
-        },
-        {
-          "label": "Approach",
-          "text": "It began as Zero to Deploy, a planning website. Now it lives inside your AI: one install, 33 vetted skills and a Launch Readiness Score at the end."
-        }
-      ]
     },
     {
       "title": "Nexus Pass",
@@ -302,15 +398,14 @@
       ]
     }
   ],
-  "note": "Live websites appear as a three-preview depth deck, browsable with arrows, keyboard or swipe. Other systems retain text-only details without repository screenshots.",
+  "note": "Live websites appear as a fan of desktop views (image, 1200x750). Hover, tap, swipe or the arrows bring one forward. Other systems retain text-only details without repository screenshots.",
   "viewer": {
-    "defaultProject": "ASINTA",
+    "defaultProject": "Universal Web Dev",
     "visit": "Visit live site",
     "archiveTitle": "Other systems",
     "label": "Selected projects",
     "previous": "Previous project",
     "next": "Next project",
-    "thumbs": "Jump to a project",
     "caseLabel": "Behind the build"
   },
   "page": {

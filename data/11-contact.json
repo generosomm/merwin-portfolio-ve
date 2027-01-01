@@ -32,7 +32,7 @@
     "message": "Project details",
     "messageHint": "What are you promoting or building? Links help.",
     "submit": "Send project inquiry",
-    "sending": "Sending\u00e2\u20ac\u00a6",
+    "sending": "Sending…",
     "sent": "Thanks! Your inquiry was submitted. I'll reply by email.",
     "failed": "Your inquiry could not be sent. Please try again or email me directly.",
     "subject": "Project brief: {service}",
@@ -57,7 +57,7 @@
       "value": "Available for freelance projects & remote work"
     },
     {
-      "label": "R\u00c3\u00a9sum\u00c3\u00a9",
+      "label": "Résumé",
       "link": {
         "label": "View CV",
         "href": "assets/Merwin_Generoso_CV.pdf"

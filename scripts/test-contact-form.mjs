@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import vm from 'node:vm';
-const source = await fs.readFile('js/interactions.js','utf8');
-const code = source.slice(source.indexOf('  function initProjectForm()'), source.indexOf('  function initStackFit()'));
+/* The current site and the redesign (js/contact.js) each carry the form. */
+for (const [file, end] of [['js/interactions.js','  function initStackFit()'],['js/contact.js','  /* The frames, the service buttons']]) {
+const source = (await fs.readFile(file,'utf8')).replace(/\r\n/g,'\n');
+assert.ok(source.includes('  function initProjectForm()') && source.includes(end), file);
+const code = source.slice(source.indexOf('  function initProjectForm()'), source.indexOf(end));
 async function run({ body={success:true}, ok=true, invalid=false, fail=false, timeout=false, duplicate=false }={}) {
  let submit, requests=0, reset=0, timer, timerCleared=false, release;
  const status={textContent:'',dataset:{}};const button={disabled:false};
@@ -18,4 +21,5 @@ assert.deepEqual(await run(),{requests:1,reset:1,state:'ok',buttonEnabled:true,t
 for(const options of [{body:{success:false}},{body:{}},{ok:false},{fail:true},{timeout:true}]){const r=await run(options);assert.equal(r.reset,0);assert.equal(r.state,'error');assert.equal(r.buttonEnabled,true);assert.equal(r.timerCleared,true);}
 assert.equal((await run({invalid:true})).requests,0);
 assert.equal((await run({duplicate:true})).requests,1);
+}
 console.log('Contact form checks passed: accepted response, invalid input, rejected/malformed/offline/timeout and duplicate submissions.');

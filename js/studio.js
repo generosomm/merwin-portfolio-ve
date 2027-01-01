@@ -36,8 +36,6 @@ window.portfolioContentReady.then(() => {
   const stage = deck.querySelector('.deck-stage');
   const controls = deck.querySelector('.deck-controls');
   const position = deck.querySelector('.deck-position');
-  const thumbStrip = deck.querySelector('.deck-thumbs');
-  const thumbs = thumbStrip ? [...thumbStrip.querySelectorAll('[data-deck-jump]')] : [];
   let index = 0;
   let pointer = null;
   let suppressClick = false;
@@ -82,34 +80,61 @@ window.portfolioContentReady.then(() => {
   document.addEventListener('scroll', hideCue, { passive: true });
   window.addEventListener('blur', hideCue);
 
+  /* The cards sit in a fan, like a hand. The first project takes a middle seat. */
+  const seat = i => (i + Math.floor((cards.length - 1) / 2)) % cards.length;
+
+  stage.style.setProperty('--half', Math.max(.5, (cards.length - 1) / 2));
+
   function show(next) {
     hideCue();
     index = (next + cards.length) % cards.length;
     cards.forEach((card, i) => {
-      const offset = (i - index + cards.length) % cards.length;
-      card.dataset.position = ['front', 'next', 'back'][offset] || 'off';
-      card.hidden = offset > 2;
-      card.inert = i !== index;
-      card.setAttribute('aria-hidden', String(i !== index));
+      const away = seat(i) - seat(index);
+      card.dataset.position = away ? 'side' : 'front';
+      card.style.setProperty('--seat', seat(i) - (cards.length - 1) / 2);
+      card.style.setProperty('--side', Math.sign(away));
+      card.style.zIndex = cards.length - Math.abs(away);
+      card.setAttribute('aria-hidden', String(away !== 0));
+      card.querySelector('a').tabIndex = away ? -1 : 0;
       descriptions[i].hidden = i !== index;
     });
     position.textContent = `${index + 1} / ${cards.length}`;
-    thumbs.forEach((thumb, i) => {
-      if (i === index) thumb.setAttribute('aria-current', 'true');
-      else thumb.removeAttribute('aria-current');
-    });
   }
   show(0);
   deck.classList.add('is-enhanced');
   controls.hidden = false;
-  if (thumbs.length > 1) {
-    thumbStrip.hidden = false;
-    deck.classList.add('has-thumbs');
+
+  /* Resting the mouse on a card brings it forward. A mouse that is only
+     passing over, on its way to the details, changes nothing. */
+  let waiting = 0;
+  let wanted = null;
+  let last = null;
+  const forget = () => { clearTimeout(waiting); wanted = null; last = null; };
+  stage.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !finePointer.matches || event.buttons) return;
+    /* Scrolling the page under a still mouse also fires this: only a mouse that moved counts. */
+    const moved = last ? Math.hypot(event.clientX - last.x, event.clientY - last.y) : 0;
+    const speed = moved / Math.max(1, event.timeStamp - (last?.time || 0));
+    last = { x: event.clientX, y: event.clientY, time: event.timeStamp };
+    if (!moved) return;
+    const card = event.target.closest('.deck-card');
+    if (card === wanted && speed < .5) return;
+    clearTimeout(waiting);
+    wanted = card;
+    if (card && card.dataset.position !== 'front') waiting = setTimeout(() => show(cards.indexOf(card)), 130);
+  }, { passive: true });
+  stage.addEventListener('pointerleave', forget);
+
+  /* The fan opens once, the first time it comes into view. */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !window.portfolio?.lite && 'IntersectionObserver' in window) {
+    deck.classList.add('is-gathered');
+    const opener = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      opener.disconnect();
+      deck.classList.remove('is-gathered');
+    }, { threshold: .35 });
+    opener.observe(stage);
   }
-  thumbStrip?.addEventListener('click', event => {
-    const thumb = event.target.closest('[data-deck-jump]');
-    if (thumb) show(Number(thumb.dataset.deckJump));
-  });
   controls.querySelectorAll('button').forEach(button => { button.disabled = cards.length < 2; });
   stage.querySelectorAll('img').forEach(image => { image.draggable = false; });
 
@@ -138,11 +163,14 @@ window.portfolioContentReady.then(() => {
   });
   window.addEventListener('pointercancel', () => { pointer = null; });
   stage.addEventListener('click', event => {
-    if (suppressClick) {
-      event.preventDefault();
-      event.stopPropagation();
-      suppressClick = false;
-    }
+    const card = event.target.closest('.deck-card');
+    const behind = card && card.dataset.position !== 'front';
+    if (!suppressClick && !behind) return;
+    event.preventDefault();
+    event.stopPropagation();
+    /* A tap on a card behind brings it forward; the next tap opens it. */
+    if (!suppressClick) show(cards.indexOf(card));
+    suppressClick = false;
   }, true);
 
   /* Phones: "Behind the build" opens a sheet with the preview, the
@@ -224,14 +252,17 @@ window.portfolioContentReady.then(() => {
 });
 
 /* Navbar pill: the glass capsule follows the section being read (js/site.js
-   sets aria-current), and the pill tucks away while scrolling down. */
+   sets aria-current), and the pill stretches into a full-width bar while scrolling down. */
 window.portfolioContentReady.then(() => {
   const nav = document.querySelector('.pill-nav');
   const indicator = nav?.querySelector('.pill-indicator');
   if (!nav || !indicator) return;
   const root = document.documentElement;
 
+  /* CSS can't animate to a width it doesn't know, so give it the pill's. */
+  const bar = nav.closest('.chrome-top');
   function place() {
+    bar.style.setProperty('--pill-w', `${nav.offsetWidth + 12}px`);
     const link = [...nav.querySelectorAll('.chrome-nav-link[aria-current="true"]')].find(item => item.offsetParent);
     nav.classList.toggle('has-active', Boolean(link));
     if (!link) return;
@@ -242,7 +273,7 @@ window.portfolioContentReady.then(() => {
   new ResizeObserver(place).observe(nav);
   place();
 
-  /* Lift the pill above browser toolbars and the software keyboard. */
+  /* Lift the site guide above browser toolbars and the software keyboard. */
   const viewport = window.visualViewport;
   if (viewport) {
     /* A variable on <html> restyles the whole page, so only on change. */
@@ -258,7 +289,7 @@ window.portfolioContentReady.then(() => {
     lift();
   }
 
-  /* It tucks away after ~24px of scrolling down and returns
+  /* It becomes the bar after ~24px of scrolling down and the pill again
      after ~16px back up, however slowly the scroll moves. */
   let last = window.scrollY;
   let turn = last;
@@ -270,12 +301,10 @@ window.portfolioContentReady.then(() => {
       frame = 0;
       const y = window.scrollY;
       if ((y > last) !== down) { down = y > last; turn = last; }
-      const busy = root.classList.contains('menu-open') || nav.contains(document.activeElement);
-      const tucked = root.classList.contains('nav-tucked');
-      if (tucked && (y < 120 || busy || (!down && turn - y > 16))) root.classList.remove('nav-tucked');
-      else if (!tucked && !busy && y >= 120 && down && y - turn > 24) root.classList.add('nav-tucked');
+      const docked = root.classList.contains('nav-docked');
+      if (docked && (y < 120 || (!down && turn - y > 16))) root.classList.remove('nav-docked');
+      else if (!docked && y >= 120 && down && y - turn > 24) root.classList.add('nav-docked');
       last = y;
     });
   }, { passive: true });
-  nav.addEventListener('focusin', () => root.classList.remove('nav-tucked'));
 });

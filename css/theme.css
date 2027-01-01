@@ -82,6 +82,7 @@
   box-shadow: 0 10px 30px rgba(20, 20, 19, 0.1);
 }
 :root[data-theme="light"] .menu { background: rgba(250, 249, 246, 0.92); }
+.nav-docked:root[data-theme="light"] .chrome-top { background: rgba(250, 249, 246, 0.92); border-color: transparent transparent rgba(20, 20, 19, 0.1); }
 :root[data-theme="light"] :is(.chrome-top, .deck-controls, .menu)::after {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.2) 32%, rgba(255, 255, 255, 0.2) 68%, rgba(255, 255, 255, 0.7));
 }

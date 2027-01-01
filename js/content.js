@@ -710,17 +710,14 @@ function renderWork(data) {
   const featuredIndex = live.findIndex(item => item.title === config.defaultProject);
   if (featuredIndex > 0) live.unshift(live.splice(featuredIndex, 1)[0]);
   const cards = live.map(item => `<div class="deck-card">
-    <div class="deck-browser-bar" aria-hidden="true"><div class="mac-window-controls"><i class="mac-close"></i><i class="mac-minimize"></i><i class="mac-zoom"></i></div><span>${text(item.title)}</span></div>
     <div class="studio-project-image"><a href="${attr(item.href)}" target="_blank" rel="noopener noreferrer" aria-label="${attr(item.title)}"${hasText(item.visitLabel) ? ` data-visit-label="${attr(item.visitLabel)}"` : ''} draggable="false">${hasText(item.image?.src) ? picture(item.image) : `<p>${text(item.title)}</p>`}</a></div>
   </div>`).join('');
   const descriptions = live.map(item => `<div class="deck-info project-description">${projectContent(item, config)}</div>`).join('');
-  const thumbs = live.map((item, i) => `<button type="button" class="deck-thumb" data-deck-jump="${i}" aria-label="${attr(item.title)}">${hasText(item.image?.src) ? `<img src="${attr(item.image.src)}" alt="" loading="lazy" decoding="async" draggable="false">` : `<span>${text(item.title)}</span>`}</button>`).join('');
   root.innerHTML = `<div class="section-inner">
     ${sectionTitle('work')}
     ${live.length ? `<div class="project-deck" data-visit-label="${attr(config.visit)}" role="region" aria-label="${attr(config.label)}" tabindex="0">
       <div class="deck-stage">${cards}</div>
       <div class="deck-controls" hidden><button type="button" data-deck-step="-1" aria-label="${attr(config.previous)}">←</button><span class="deck-position" aria-live="polite" aria-atomic="true"></span><button type="button" data-deck-step="1" aria-label="${attr(config.next)}">→</button></div>
-      <div class="deck-thumbs" role="group" hidden aria-label="${attr(config.thumbs)}">${thumbs}</div>
       <div class="deck-descriptions">${descriptions}</div>
     </div>` : ''}
     ${seeAll(data.all)}

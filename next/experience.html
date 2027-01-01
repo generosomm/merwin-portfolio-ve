@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <script>
+    (function (root, n) {
+      try { if (localStorage.getItem("theme") === "dark") root.dataset.theme = "dark"; } catch (e) {}
+      /* Lite mode for weak devices. ?lite=1 or ?lite=0 forces it. Core counts
+         are only trusted where memory is reported too (Chromium). */
+      var forced = /[?&]lite=([01])/.exec(location.search), cores = n.hardwareConcurrency || 8, memory = n.deviceMemory || 8;
+      if (forced ? forced[1] === "1" : (n.connection && n.connection.saveData) || ("deviceMemory" in n && (cores <= 2 || memory <= 2 || (cores <= 4 && memory <= 4)))) root.classList.add("perf-lite");
+      if (forced) root.dataset.liteForced = forced[1];
+    })(document.documentElement, navigator);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1f2f3">
+  <meta name="robots" content="noindex">
+  <title>Experience — Merwin Generoso</title>
+  <meta name="description" content="Merwin Generoso’s full experience: development and video roles, education, certifications and volunteer work.">
+  <link rel="canonical" href="https://generosomm.dev/experience.html">
+  <meta property="og:title" content="Experience — Merwin Generoso">
+  <meta property="og:description" content="Merwin Generoso’s full experience: development and video roles, education, certifications and volunteer work.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://generosomm.dev/experience.html">
+  <meta property="og:image" content="https://generosomm.dev/assets/images/social-preview-2026-12.jpg">
+  <meta property="og:image:alt" content="Merwin Generoso. Websites, wide. Videos, tall.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230c0d0e'/><rect x='14' y='30' width='44' height='28' rx='6' fill='%23f1f2f3'/><rect x='64' y='30' width='22' height='40' rx='6' fill='%23f1f2f3'/></svg>">
+  <link rel="preload" href="../assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/frames.css?v=fa6b26757b">
+  <script src="../js/frames.js?v=963866a196" defer></script>
+  <script src="../js/sound.js?v=692706b2cb" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="name" href="./">Merwin Generoso</a>
+    <nav class="links" aria-label="Main"><a href="./#work">Work</a><a href="./#services">Services</a><a href="./#about">About</a><a href="./#proof">Proof</a></nav>
+    <button class="icon sound-toggle" type="button" aria-label="Sound effects" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+    <button class="icon" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <a class="btn" href="./#contact">Start a project</a>
+  </header>
+  <nav class="dock" aria-label="Quick links"><a href="./#work">Work</a><a href="./#services">Services</a><a href="./#about">About</a><a href="./#contact">Contact</a></nav>
+
+  <main id="main" tabindex="-1">
+    <header class="head"><h1>Experience</h1><p class="lead">Where I’ve built, edited and led, plus the studies and certifications behind it.</p></header>
+    <section class="part" aria-labelledby="roles-title"><h2 class="sr" id="roles-title">Roles</h2><ol class="rail">
+      <li><span class="when">Aug 2026 to Present</span><div class="role"><h3>Full-Stack Developer</h3><p class="soft">ASINTA · Capstone Project</p><p>Build the React, TypeScript and Firebase workforce platform with a five-member Scrum team. Focus on scheduling, secure check-in and role-based access; now in final polishing.</p></div></li>
+      <li><span class="when">Aug 2022 to Present</span><div class="role"><h3>Creator &amp; Video Editor</h3><p class="soft">ERO | VISUALS</p><p>Deliver short-form content for 8+ freelance clients, handling briefs, revisions and deadlines. Campaign work includes music releases, film promotion and AI-generated video hooks.</p><a class="quiet" href="https://www.tiktok.com/@eroedtx" target="_blank" rel="noopener noreferrer">TikTok</a></div></li>
+      <li><span class="when">Jun 2025 to Present</span><div class="role"><h3>Video Production Officer</h3><p class="soft">NU Laguna Computer Studies Council</p><p>Plan and deliver multimedia content for university events, with organized files for team collaboration.</p><a class="quiet" href="https://www.facebook.com/NULagunaSCSSC/reels/" target="_blank" rel="noopener noreferrer">Council reels</a></div></li>
+      <li><span class="when">Jun 2025 to Jul 2026</span><div class="role"><h3>Web Development Lead</h3><p class="soft">MSC NU Laguna</p><p>Led the production backend for a community of 307 members, launched at SparkPoint 2026. Coordinated API integration, troubleshooting and team documentation.</p></div></li>
+      <li><span class="when">2025 to 2026</span><div class="role"><h3>Capstone Project Lead</h3><p class="soft">City Government of Sto. Tomas</p><p>Led requirements and stakeholder coordination for a PHP/MySQL document system covering 32 city departments. Contributed routing, digital signatures and an admin dashboard.</p></div></li>
+    </ol></section>
+    <div class="part board">
+      <section aria-labelledby="school-title"><h2 class="title" id="school-title">Education</h2><div class="role"><h3>BS Information Technology</h3><p class="soft">National University Laguna × Asia Pacific College<br>Fourth year · Expected July 2027</p><ul><li>Dean’s Lister for consecutive academic years</li><li>City Government of Sto. Tomas scholar</li></ul><p>Filipino (native) · English (fluent)</p></div></section>
+      <section aria-labelledby="also-title"><h2 class="title" id="also-title">Also</h2><div class="role"><h3>Volunteer Technical Support</h3><p class="soft">NU Laguna<br>2025</p><p>Set up lab PCs for the intramurals esports event and supported the MSC UI/UX development workshop.</p></div></section>
+    </div>
+    <section class="part" aria-labelledby="certs-title"><h2 class="title" id="certs-title">Certifications</h2><ul class="shots certs"><li class="tile" data-proof style="--r:1.294"><a href="../assets/images/proof/cert-network-security.webp"><span class="frame"><img src="../assets/images/proof/cert-network-security.webp" alt="Information Technology Specialist Network Security certificate awarded to Merwin Generoso" width="802" height="620" loading="lazy" decoding="async"></span>
+          <span class="cap"><b>IT Specialist: Network Security</b> <span>Certiport, 2026</span></span></a>
+          <template><h2 id="panel-title">IT Specialist: Network Security</h2><p>Certiport, 2026</p><a class="quiet" href="../assets/images/proof/cert-network-security.webp" target="_blank" rel="noopener noreferrer">Open full size</a></template></li><li class="tile" data-proof style="--r:1.293"><a href="../assets/images/proof/cert-databases-full.webp"><span class="frame"><img src="../assets/images/proof/cert-databases.webp" alt="Information Technology Specialist Databases certificate awarded to Merwin Generoso" width="900" height="696" loading="lazy" decoding="async"></span>
+          <span class="cap"><b>IT Specialist: Databases</b> <span>Certiport, 2025</span></span></a>
+          <template><h2 id="panel-title">IT Specialist: Databases</h2><p>Certiport, 2025</p><a class="quiet" href="../assets/images/proof/cert-databases-full.webp" target="_blank" rel="noopener noreferrer">Open full size</a></template></li><li class="tile" data-proof style="--r:1.778"><a href="../assets/images/proof/cert-agentblazer.webp"><span class="frame"><img src="../assets/images/proof/cert-agentblazer.webp" alt="Salesforce Agentblazer Workshop completion certificate awarded to Merwin Generoso" width="800" height="450" loading="lazy" decoding="async"></span>
+          <span class="cap"><b>Agentblazer Champion, 16 superbadges</b> <span>Salesforce Trailhead, 2025 &amp; 2026</span></span></a>
+          <template><h2 id="panel-title">Agentblazer Champion, 16 superbadges</h2><p>Agentblazer Workshop Completion Certificate. Salesforce Trailhead, 2025 &amp; 2026</p><a class="quiet" href="../assets/images/proof/cert-agentblazer.webp" target="_blank" rel="noopener noreferrer">Open full size</a></template></li></ul><p class="after"><a class="quiet" href="https://www.linkedin.com/in/generosomm/details/certifications/" target="_blank" rel="noopener noreferrer">View on LinkedIn</a></p></section>
+    <section class="part invite"><h2 class="title">Have a project in mind?</h2><a class="btn" href="./#contact">Start a project</a></section>
+  </main>
+
+  <footer class="foot">
+    <nav aria-label="Social profiles"><a href="https://github.com/generosomm" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/generosomm" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.tiktok.com/@eroedtx" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.youtube.com/@eroedtx" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/eroedtx/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/eroedtx" target="_blank" rel="noopener noreferrer">Facebook</a><a href="../assets/Merwin_Generoso_CV.pdf">View CV</a></nav>
+    <p class="big" aria-hidden="true">Merwin Generoso</p>
+    <div class="fine"><span>&copy; <span data-year>2027</span> Merwin Generoso</span><span data-visits data-template="{n} visits since {since}" hidden></span><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="#top">Back to top</a></div>
+  </footer>
+
+  <dialog class="panel" aria-labelledby="panel-title"><button class="icon close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="sheet"><div class="shot"></div><div class="info"></div></div></dialog>
+</body>
+</html>

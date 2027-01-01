@@ -1,0 +1,98 @@
+{
+  "note": "Homepage of the Two Frames design. Built into next/index.html by npm run build:next. wall.items picks projects from 07-work.json and edits from 08-edits.json by title; focus is the part of the picture that stays in view when it is cropped.",
+  "hero": {
+    "name": "Merwin Generoso:",
+    "lines": ["Websites, wide.", "Videos, tall."],
+    "intro": "I’m Merwin Generoso. I build business websites and edit short-form content."
+  },
+  "start": "Start a project",
+  "invite": "Have a project in mind?",
+  "preview": { "src": "assets/images/social-preview-2026-12.jpg", "width": 1200, "height": 630, "alt": "Merwin Generoso. Websites, wide. Videos, tall." },
+  "editsIntro": "Short-form edits for music releases, films and brands, plus AI-generated product hooks. Tap any edit to see it up close and open the original post.",
+  "hooks": {
+    "Tenda WiFi Router": "Black Tenda router sending out green signal rings in a living room",
+    "Hair Illusion Kit": "Hand spraying hair fibers from the kit onto a thinning hairline",
+    "Red/Blue Light Therapy Cap": "Black cap shining red and blue light onto a model head",
+    "Ceelike Purple Mouthwash": "Purple bubbles lifting stains from a tooth"
+  },
+  "missing": {
+    "title": "Page not found | Merwin Generoso",
+    "heading": "This page isn’t here.",
+    "text": "The link may have changed. You can still explore my work or get in touch.",
+    "home": "Home",
+    "work": "View work",
+    "contact": "Contact me"
+  },
+  "nav": {
+    "label": "Main",
+    "quickLabel": "Quick links",
+    "links": [
+      { "label": "Work", "section": "work", "phone": true },
+      { "label": "Services", "section": "services", "phone": true },
+      { "label": "About", "section": "about", "phone": true },
+      { "label": "Proof", "section": "proof" },
+      { "label": "Contact", "section": "contact", "phone": true, "bar": false }
+    ],
+    "sound": "Sound effects",
+    "theme": "Dark mode"
+  },
+  "wall": {
+    "title": "Selected work",
+    "filterLabel": "Choose what the wall shows",
+    "filters": { "all": "All", "site": "Websites", "video": "Videos" },
+    "pause": "Pause videos",
+    "play": "Play videos",
+    "showing": { "all": "Showing {n} pieces of work", "site": "Showing {n} websites", "video": "Showing {n} videos" },
+    "visit": "Visit live site",
+    "watch": "Watch on {platform}",
+    "result": "{badge} on {platform}.",
+    "close": "Close",
+    "more": [
+      { "label": "See every project", "href": "work.html" },
+      { "label": "See every edit", "href": "edits.html" }
+    ],
+    "items": [
+      { "work": "ASINTA", "detail": "Workforce platform" },
+      { "edit": "The Blueprint of the Trend", "image": "assets/images/edits/youtube-blueprint-tall.webp", "width": 640, "height": 640 },
+      { "work": "Off Axis", "detail": "3D puzzles" },
+      { "edit": "Glass Child — Seven Sundays", "focus": "45%" },
+      { "edit": "Home Along Da Riles" },
+      { "work": "Nails by Sharline", "detail": "Nail service website", "focus": "0%" },
+      { "edit": "“That’s So True” — Gracie Abrams edit", "title": "That’s So True" },
+      { "work": "AyosPapel", "detail": "Receipt tool landing page" },
+      { "edit": "Always Check Your Weather App", "focus": "88%" },
+      { "work": "Modern Way Redesign", "detail": "Proposed agency redesign" },
+      { "edit": "Communication Without Understanding", "focus": "55%" },
+      { "work": "Universal Web Dev", "detail": "Free AI coding skill", "action": "Open project" },
+      { "edit": "Midnight Girls", "focus": "60%" },
+      { "edit": "The Chosen: Judas", "focus": "25%", "result": "Delivered in 24 hours. Posted on {platform}." }
+    ]
+  },
+  "track": {
+    "views": "{n} views",
+    "where": "across TikTok, YouTube and Instagram.",
+    "facts": { "Shipped projects": "shipped projects", "Years creating": "years creating", "Credentials": "credentials" }
+  },
+  "services": { "order": ["website", "promotion", "editing"] },
+  "contact": {
+    "choose": "Which frame do you need?",
+    "frames": [
+      { "service": "website", "kind": "site" },
+      { "service": "editing", "kind": "video" }
+    ]
+  },
+  "proof": {
+    "choose": "Choose what the proof shows",
+    "full": "Open full size",
+    "analytics": "Analytics",
+    "posts": "Top posts",
+    "certificates": "Certificates"
+  },
+  "experience": { "shown": 3, "more": "Show {n} more roles" },
+  "guide": {
+    "top": "Hi! I’m Merwin’s little helper. I’ll point out a few things as you scroll.",
+    "numbers": "These counts come live from each platform. If one is down, you’ll see its saved figure.",
+    "stack": "Hover over or tap a tool to see what it does."
+  },
+  "footer": { "socials": "Social profiles", "cv": "View CV" }
+}
